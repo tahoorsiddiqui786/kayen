@@ -28,10 +28,8 @@
   - Generate matched Nano Banana 3 chapter hero plates + matched *Order vs. Chaos* pair for `SplitCurtain`!
   - Wire per-universe & per-chapter asset keys into `src/universes/registry.ts` & `src/lib/prismCatalog.ts`.
 
-### Step B — Modular Clean-Code Refactor + Rust WASM (`/lab`) & PostgreSQL
-- [ ] **2.5 Modular Refactor Pass (Apply Small-File Rule to Stage 0–3 Files):**
-  - Extract shared `<KayenHeader />` (`src/components/layout/KayenHeader.tsx`) used dynamically across `/`, `/prism`, `/lab`, and `/universe/[slug]`.
-  - Split `KayenPortal.tsx` into small focused sections (`PortalHero.tsx`, `ThemeConsole.tsx`, `DimensionGrid.tsx`, `UniverseCard.tsx`, `VaultGrid.tsx`) and split `PosterComposerModal.tsx` canvas math into `src/lib/posterRenderer.ts` so every component stays ~80–180 lines max.
+### Step B — Rust WASM (`/lab`) & PostgreSQL
+- [x] **2.5 Modular Refactor Pass (Completed!):** Extracted shared `<KayenHeader />`, `<KayenFooter />`, `<ColorDnaDots />`, `src/shaders/` (`plateShaders.ts`, `auroraShaders.ts`), `src/lib/posterRenderer.ts`, split `KayenPortal.tsx` (841 → 96 lines), `PrismVault.tsx` (515 → 160 lines), `PosterComposerModal.tsx` (475 → 180 lines), `UniverseExperience.tsx` (398 → 162 lines), and split `universes/registry.ts` (699 → 28 lines) into per-dimension data modules.
 - [ ] **3. Connect Real PostgreSQL Database:**
   - Create `.env.local` from `.env.example` with real `DATABASE_URL` (local Postgres or Neon/Supabase).
   - Run `npm run db:push` and `npm run db:seed`, confirm `/api/health` returns `"database": "connected"`.
