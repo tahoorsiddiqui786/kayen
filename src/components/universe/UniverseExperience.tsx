@@ -144,10 +144,10 @@ export function UniverseExperience({
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("kayen:open-palette"))}
-              className="hidden cursor-pointer rounded-full border px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] uppercase transition hover:border-[var(--k-accent)] sm:inline-flex"
+              className="hidden shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] uppercase transition hover:border-[var(--k-accent)] sm:inline-flex"
               style={{ borderColor: "var(--k-border)", color: "var(--k-text-muted)" }}
             >
-              Ctrl+K Jump
+              Ctrl+K
             </button>
           </div>
         </div>
@@ -270,7 +270,7 @@ export function UniverseExperience({
                 className="cursor-pointer rounded-full border px-4 py-1.5 font-mono text-[10px] font-bold tracking-[0.16em] uppercase transition hover:border-[var(--k-accent)] hover:text-[var(--k-accent)]"
                 style={{ borderColor: "var(--k-border)" }}
               >
-                Fullscreen Theatre &nearr;
+                Fullscreen Theatre ↗
               </button>
             )}
           </div>

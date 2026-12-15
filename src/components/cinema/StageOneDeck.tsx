@@ -75,7 +75,7 @@ export function StageOneDeck({
                 className="cursor-pointer rounded-full border px-4 py-1.5 font-mono text-[10px] font-bold tracking-[0.18em] uppercase transition hover:border-[var(--k-accent)] hover:text-[var(--k-accent)]"
                 style={{ borderColor: "var(--k-border)" }}
               >
-                Open Fullscreen Theatre &nearr;
+                Open Fullscreen Theatre ↗
               </button>
             )}
           </div>

@@ -125,10 +125,10 @@ export function KayenPortal({
           borderColor: "var(--k-border)",
         }}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
-          <a href="#portal-hero" className="group flex items-center gap-3">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <a href="#portal-hero" className="group flex shrink-0 items-center gap-3">
             {crestAsset && (
-              <div className="relative h-10 w-10 overflow-hidden rounded-full border border-white/20 bg-black shadow-[0_0_24px_var(--k-glow)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-white/20 bg-black shadow-[0_0_24px_var(--k-glow)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
                 <img
                   src={crestAsset.src}
                   alt="KAYEN Sculpted Obsidian Prism Crest"
@@ -136,59 +136,60 @@ export function KayenPortal({
                 />
               </div>
             )}
-            <div className="flex flex-col">
-              <span className="font-[var(--font-display)] text-base font-extrabold tracking-[0.28em]">
+            <div className="flex flex-col leading-none">
+              <span className="whitespace-nowrap font-[var(--font-display)] text-sm font-extrabold tracking-[0.28em] sm:text-base">
                 KAYEN
               </span>
               <span
-                className="font-mono text-[10px] tracking-[0.22em] uppercase"
+                className="mt-1 whitespace-nowrap font-mono text-[9px] tracking-[0.22em] uppercase"
                 style={{ color: "var(--k-text-muted)" }}
               >
-                Omniverse // Stage 3
+                Omniverse // S3
               </span>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-5 font-mono text-xs tracking-[0.18em] uppercase md:flex">
-            <a href="#theme-console" className="opacity-80 transition hover:opacity-100">
+          <nav className="hidden items-center gap-5 whitespace-nowrap font-mono text-[11px] tracking-[0.16em] uppercase lg:flex">
+            <a href="#theme-console" className="shrink-0 opacity-80 transition hover:opacity-100">
               Themes
             </a>
-            <a href="#cinema-core" className="opacity-80 transition hover:opacity-100">
-              GLSL Core
+            <a href="#cinema-core" className="shrink-0 opacity-80 transition hover:opacity-100">
+              GLSL
             </a>
-            <a href="#universes" className="opacity-80 transition hover:opacity-100">
-              Universes (14)
+            <a href="#universes" className="shrink-0 opacity-80 transition hover:opacity-100">
+              Universes
             </a>
             <Link
               href="/prism"
-              className="font-bold transition hover:opacity-100"
+              className="shrink-0 font-bold transition hover:opacity-100"
               style={{ color: "var(--k-accent)" }}
             >
-              PRISM Vault &nearr;
+              PRISM ↗
             </Link>
             <Link
               href="/lab"
-              className="opacity-80 transition hover:opacity-100"
+              className="shrink-0 opacity-80 transition hover:opacity-100"
             >
               /lab
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <AutoMorphBadge />
             <button
               type="button"
+              title="Omniverse Command Palette (Ctrl+K)"
               onClick={() => window.dispatchEvent(new CustomEvent("kayen:open-palette"))}
-              className="hidden cursor-pointer rounded-full border px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.16em] uppercase transition hover:border-[var(--k-accent)] hover:text-[var(--k-accent)] lg:inline-flex"
+              className="hidden shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] uppercase transition hover:border-[var(--k-accent)] hover:text-[var(--k-accent)] sm:inline-flex"
               style={{ borderColor: "var(--k-border)", color: "var(--k-text-muted)" }}
             >
-              Ctrl+K Jump
+              Ctrl+K
             </button>
             <AudioToggle />
             <button
               type="button"
               onClick={toggleOrderChaos}
-              className="cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.16em] uppercase transition-all duration-300 hover:scale-105"
+              className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.16em] uppercase transition-all duration-300 hover:scale-105"
               style={{
                 borderColor: "var(--k-accent)",
                 color: themeId === "jester-anarchy" ? "#050507" : "var(--k-accent)",
@@ -197,7 +198,7 @@ export function KayenPortal({
                 boxShadow: "0 0 24px var(--k-glow)",
               }}
             >
-              {themeId === "jester-anarchy" ? "Restore Noir Order" : "Fracture: Chaos"}
+              {themeId === "jester-anarchy" ? "Noir Order" : "Chaos"}
             </button>
           </div>
         </div>
@@ -323,7 +324,7 @@ export function KayenPortal({
               backgroundColor: "var(--k-surface)",
             }}
           >
-            Open PRISM Vault &nearr;
+            Open PRISM Vault ↗
           </Link>
           <a
             href="#theme-console"
@@ -771,7 +772,7 @@ export function KayenPortal({
                   showColorDna
                 />
                 <div className="pointer-events-none absolute top-3 right-3 rounded-full border border-white/20 bg-black/75 px-3 py-1 font-mono text-[9px] font-bold tracking-[0.18em] text-white uppercase opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
-                  Open Theatre &nearr;
+                  Open Theatre ↗
                 </div>
               </div>
               <div className="p-4">

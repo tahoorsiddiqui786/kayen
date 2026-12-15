@@ -77,6 +77,10 @@
 ### 14. Client-Side 1600×2000 Editorial Poster Generation on Canvas2D
 - **What I Learned:** By writing an adaptive 1-to-5-slot asymmetric magazine grid calculator + `drawCoverImage` (computing `sx/sy/sw/sh` aspect-cover crops inside `ctx.roundRect` clip paths) on a 1600×2000 `<canvas>`, users can compose and download print-ready high-res moodboard PNGs with unified Color-DNA swatch strips instantaneously at **zero server CPU/bandwidth cost**.
 
+### 15. JSX Entity Gotcha (`&nearr;`) & Single-Line Luxury Header Discipline
+- **What Happened:** HTML5 named entity `&nearr;` is not decoded by JSX compilers and rendered literally as `&NEARR;` under Tailwind `uppercase`, while adding multiple HUD pills caused wrapping onto two cramped lines.
+- **Takeaway:** Always use direct Unicode symbols (`↗`, `→`, `←`, `↻`) in JSX instead of HTML5-only named entities, and lock every top-bar button/link with `shrink-0 whitespace-nowrap` + fixed header height (`h-16`) so the HUD stays razor-sharp on a single line across all viewport widths.
+
 ---
 
 ## Next Learning Targets (Day 5+)
