@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2026-12-15T17:44:50.828Z",
+  "count": 3,
+  "assets": {
+    "brand/kayen-crest": {
+      "key": "brand/kayen-crest",
+      "src": "/assets/brand/kayen-crest.webp",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": 1,
+      "blurDataUrl": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoUABQAPt1kqlCopSOiqAgBEBuJaQAAIhPFn4i5Qznt8AD+9XvNhHl3/PPYCT0IrypN0sZufuzoo/PoLAZSJYUNpZ7cBsucSoxI0s3npx51Nz4/KKYAlhK+kBO1pCb28/KSr80jo7e9brAZ58P3HSSbAAA=",
+      "colorDna": {
+        "dominant": "#030303",
+        "palette": [
+          "#030303",
+          "#3B3D3F",
+          "#1E1F20",
+          "#5B5E61",
+          "#7A7B7E"
+        ],
+        "luminance": "dark"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/brand/kayen-crest-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/kayen-crest-960w.webp"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/kayen-crest-1024w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/brand/kayen-crest-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/kayen-crest-960w.avif"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/kayen-crest-1024w.avif"
+          }
+        ]
+      }
+    },
+    "brand/medallion-veloce": {
+      "key": "brand/medallion-veloce",
+      "src": "/assets/brand/medallion-veloce.webp",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": 1,
+      "blurDataUrl": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoUABQAPt1WqEyopCQiMBgMARAbiWcAznQQ35RWKsDQlc2O4EgAAP71c1NaEZur9VnilaWQYCc5qPXzMC82qG/fNPj/1swdRqHUTDAe34f1Qr7SbVRMRT8g3AgAAA==",
+      "colorDna": {
+        "dominant": "#09090B",
+        "palette": [
+          "#09090B",
+          "#403C3B",
+          "#5D5C5F",
+          "#7D7E82",
+          "#3B0E0E"
+        ],
+        "luminance": "dark"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-veloce-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-veloce-960w.webp"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-veloce-1024w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-veloce-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-veloce-960w.avif"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-veloce-1024w.avif"
+          }
+        ]
+      }
+    },
+    "brand/portal-hero": {
+      "key": "brand/portal-hero",
+      "src": "/assets/brand/portal-hero.webp",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": 1.778,
+      "blurDataUrl": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoUAAsAPt1apkyopSOiMAgBEBuJZQDCu/7AwiK5+GR0Zd2uXWwAAP7zNbMK2ukXyBxckCbzpXB8GdeD00OIl5cS2VrvdIdtEgXh7rBcK7NqGmbaT1I5GbIzAwhG+rjp/o+K2c/jm3cn2EctLLLjSDV7twAAAA==",
+      "colorDna": {
+        "dominant": "#1C1F25",
+        "palette": [
+          "#1C1F25",
+          "#3B3B41",
+          "#7E6458",
+          "#DDBC9C",
+          "#3D627C"
+        ],
+        "luminance": "dark"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/brand/portal-hero-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/portal-hero-960w.webp"
+          },
+          {
+            "width": 1344,
+            "src": "/assets/brand/portal-hero-1344w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/brand/portal-hero-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/portal-hero-960w.avif"
+          },
+          {
+            "width": 1344,
+            "src": "/assets/brand/portal-hero-1344w.avif"
+          }
+        ]
+      }
+    }
+  }
+}
