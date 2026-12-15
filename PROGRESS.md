@@ -28,7 +28,10 @@
   - Generate matched Nano Banana 3 chapter hero plates + matched *Order vs. Chaos* pair for `SplitCurtain`!
   - Wire per-universe & per-chapter asset keys into `src/universes/registry.ts` & `src/lib/prismCatalog.ts`.
 
-### Step B — Rust WASM (`/lab`) & Real PostgreSQL Connection
+### Step B — Modular Clean-Code Refactor + Rust WASM (`/lab`) & PostgreSQL
+- [ ] **2.5 Modular Refactor Pass (Apply Small-File Rule to Stage 0–3 Files):**
+  - Extract shared `<KayenHeader />` (`src/components/layout/KayenHeader.tsx`) used dynamically across `/`, `/prism`, `/lab`, and `/universe/[slug]`.
+  - Split `KayenPortal.tsx` into small focused sections (`PortalHero.tsx`, `ThemeConsole.tsx`, `DimensionGrid.tsx`, `UniverseCard.tsx`, `VaultGrid.tsx`) and split `PosterComposerModal.tsx` canvas math into `src/lib/posterRenderer.ts` so every component stays ~80–180 lines max.
 - [ ] **3. Connect Real PostgreSQL Database:**
   - Create `.env.local` from `.env.example` with real `DATABASE_URL` (local Postgres or Neon/Supabase).
   - Run `npm run db:push` and `npm run db:seed`, confirm `/api/health` returns `"database": "connected"`.
@@ -62,6 +65,7 @@
 
 ## Permanent Rules to Always Remember
 1. **Creative Ethics Charter (Non-Negotiable):** Zero images/themes hurting any religious sentiments, sacred figures, or beliefs; strictly zero nudity, vulgarity, or obscene content anywhere.
-2. **100% Bespoke Visual Craft:** Always craft logos, medallions, textures, and photography via Nano Banana 3 in paced batches (3–6 per session) and run `npm run assets:process`.
-3. **Million-Image 60 FPS Discipline:** Always dispose Three.js textures/geometries/renderers on unmount; never commit raw multi-MB PNGs (`raw-masters/` is git-ignored); use cursor pagination for DB queries.
-4. **Windows Build Note:** Next.js 16 Turbopack `npm run build` requires running outside sandbox permissions on Windows due to NTFS junction creation for `pg` + Google Font fetching.
+2. **Small-File, Reusable & Dynamic Next.js Rule (Non-Negotiable):** Never write large monolithic files. Keep every component/module small (~80–180 lines max), single-responsibility, reusable across routes, and data-driven/dynamic with a clean folder structure (`layout/`, `ui/`, `cinema/`, `prism/`, `universe/`, `lib/`, `shaders/`).
+3. **100% Bespoke Visual Craft:** Always craft logos, medallions, textures, and photography via Nano Banana 3 in paced batches (3–6 per session) and run `npm run assets:process`.
+4. **Million-Image 60 FPS Discipline:** Always dispose Three.js textures/geometries/renderers on unmount; never commit raw multi-MB PNGs (`raw-masters/` is git-ignored); use cursor pagination for DB queries.
+5. **Windows Build Note:** Next.js 16 Turbopack `npm run build` requires running outside sandbox permissions on Windows due to NTFS junction creation for `pg` + Google Font fetching.

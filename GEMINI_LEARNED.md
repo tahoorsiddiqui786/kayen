@@ -81,6 +81,10 @@
 - **What Happened:** HTML5 named entity `&nearr;` is not decoded by JSX compilers and rendered literally as `&NEARR;` under Tailwind `uppercase`, while adding multiple HUD pills caused wrapping onto two cramped lines.
 - **Takeaway:** Always use direct Unicode symbols (`↗`, `→`, `←`, `↻`) in JSX instead of HTML5-only named entities, and lock every top-bar button/link with `shrink-0 whitespace-nowrap` + fixed header height (`h-16`) so the HUD stays razor-sharp on a single line across all viewport widths.
 
+### 16. Strict Modular Architecture — Small, Reusable & Dynamic Components
+- **User Architecture Standard Locked:** Avoid large monolithic `.tsx` files in Next.js. Target **~80–180 lines max** per file, extract shared reusable primitives (like a single dynamic `<KayenHeader />`, `<UniverseCard />`, `<ColorDnaStrip />`), keep pure logic/canvas/shader math out of React UI files (`src/lib/`, `src/shaders/`), and drive pages dynamically from typed registries.
+- **Action Queued for Day 5:** Refactor Stage 0–3 larger components (`KayenPortal.tsx`, `PrismVault.tsx`, `PosterComposerModal.tsx`) into clean micro-modules before scaling further.
+
 ---
 
 ## Next Learning Targets (Day 5+)

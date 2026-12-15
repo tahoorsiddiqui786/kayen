@@ -16,6 +16,13 @@
 
 ---
 
+## Clean-Code & Modular Next.js Architecture Rule (Strict)
+- **Small, Focused Files Only:** Avoid monolithic components or bloated files. Keep every React component, hook, shader, and utility tight and single-responsibility (target **~80–180 lines max** per file).
+- **Reusable & Dynamic First:** Extract shared UI primitives (`KayenHeader`, `UniverseCard`, `ColorDnaStrip`, `ThemeConsole`, `PlateCard`, etc.) into clean feature folders (`src/components/layout/`, `src/components/ui/`, `src/components/cinema/`, `src/components/prism/`, `src/components/universe/`) and drive layouts dynamically from typed registries & data schemas instead of hardcoding JSX blocks.
+- **Clean Separation of Concerns:** Keep pure math/logic in `src/lib/`, data/schemas in `src/universes/` & `src/db/`, shaders in `src/shaders/`, and thin page orchestrators in `src/app/`.
+
+---
+
 ## Architectural Scale Rules (100 → 1,000,000+ Plates at 60 FPS)
 1. **Strict Virtualization:** Max ~30–50 mounted DOM cards & ≤12 live WebGL textures at any time (`texture.dispose()` on exit).
 2. **Cursor/Keyset Pagination Only:** Zero `OFFSET` queries — constant-time infinite scroll even at plate #1,000,000.
