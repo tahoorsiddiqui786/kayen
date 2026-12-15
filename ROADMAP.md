@@ -40,13 +40,14 @@
 - [x] Interactive Comparison & Zoom Kit (`SplitCurtain` Reality Slider, `OpticalLoupe` 3.2× Micro-Inspection) + Dedicated `/lab` Sandbox Route
 - [x] Zero-Bloat Web Audio API Reactive Ambient Soundscape Controller (`AudioToggle` synced to all 14 themes)
 
-### Stage 2 — Endless Deep Universe Drops (5 Macro-Dimensions, 14+ Universes)
-- [ ] Modular `/universe/[slug]` dynamic renderer + PostgreSQL seed/sync
-- [ ] **Dimension III (Cinema & Chaos):** `GOTHAM & ANARCHY` · `TITANS & MULTIVERSE` · `AUTEUR CINEMA`
-- [ ] **Dimension IV (Cosmos & Beyond):** `EXOVERSE 4D (Outside the Universe)` · `COSMOS`
-- [ ] **Dimension V (Hypothetical & Dream):** `WHAT-IF REALITIES` · `AETHER & DREAMCORE`
-- [ ] **Dimension I (Earth & Craft):** `LENS` · `KASHIR` · `ANTIQUITY` · `MONOLITH` · `TERRA`
-- [ ] **Dimension II (Speed & Couture):** `VELOCE` · `HAUTE`
+### Stage 2 — Endless Deep Universe Drops (5 Macro-Dimensions, 14+ Universes) *(Day 3 Engine LIVE!)*
+- [x] Modular `/universe/[slug]` dynamic SSG renderer (all 14 Universes pre-rendered with auto-morphing Theme/Typography, Polarity Flip, 3D `DepthDiorama`, `HorizontalRunway`, Signature Mechanic Stage, & Global `Ctrl+K` Omniverse Command Palette)
+- [ ] Bespoke Nano Banana 3 Chapter Plate Drops + PostgreSQL seed/sync:
+  - **Dimension III (Cinema & Chaos):** `GOTHAM & ANARCHY` · `TITANS & MULTIVERSE` · `AUTEUR CINEMA`
+  - **Dimension IV (Cosmos & Beyond):** `EXOVERSE 4D (Outside the Universe)` · `COSMOS`
+  - **Dimension V (Hypothetical & Dream):** `WHAT-IF REALITIES` · `AETHER & DREAMCORE`
+  - **Dimension I (Earth & Craft):** `LENS` · `KASHIR` · `ANTIQUITY` · `MONOLITH` · `TERRA`
+  - **Dimension II (Speed & Couture):** `VELOCE` · `HAUTE`
 
 ### Stage 3 — Rust WASM Engine (`crates/kayen-wasm`) & `pgvector` AI Brain
 - [ ] Enable `pgvector` HNSW indexes (`clip_embedding`, `oklab_color_vec`) + cursor-paginated `/api/plates`

@@ -1,4 +1,5 @@
 import type { ThemeId, TypographyMode } from "@/lib/themes";
+import type { ShaderMode } from "@/components/cinema/ShaderPlate";
 
 export type DimensionId =
   | "earth-craft"
@@ -6,6 +7,8 @@ export type DimensionId =
   | "cinema-multiverse"
   | "cosmos-exoverse"
   | "hypothetical-dream";
+
+export type MechanicKind = "split-curtain" | "optical-loupe" | "glsl-stage";
 
 export interface MacroDimension {
   id: DimensionId;
@@ -21,6 +24,9 @@ export interface MacroDimension {
 export interface UniverseChapterPreview {
   title: string;
   aesthetic: string;
+  story: string;
+  cameraSpec: string;
+  shaderPreset: ShaderMode;
   paletteHint: string[];
 }
 
@@ -29,10 +35,18 @@ export interface UniverseDefinition {
   code: string;
   name: string;
   tagline: string;
+  manifesto: string;
   dimensionId: DimensionId;
   defaultTheme: ThemeId;
   altTheme?: ThemeId;
   typography: TypographyMode;
+  defaultShader: ShaderMode;
+  mechanicKind: MechanicKind;
+  mechanicConfig: {
+    leftLabel?: string;
+    rightLabel?: string;
+    loupeLabel?: string;
+  };
   signatureMechanic: string;
   status: "active" | "upcoming";
   chapters: UniverseChapterPreview[];

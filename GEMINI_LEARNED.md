@@ -50,8 +50,23 @@
 
 ---
 
-## Next Learning Targets (Day 3+)
-- [ ] Building modular dynamic `/universe/[slug]` theme & layout transitions without flash-of-unstyled-theme (FOUT).
+## Session 3 Learnings (Day 3 — Stage 2 Modular 14-Universe Engine & Command Palette)
+
+### 9. Static Generation (`generateStaticParams`) Across Multi-Theme Client Universes
+- **What I Learned:** Pre-rendering all 14 `/universe/[slug]` routes at build time via `generateStaticParams` makes switching between universes (e.g., *Gotham & Anarchy* → *Exoverse 4D* → *Kashir Loom*) feel instant like a native app while still giving every universe custom SEO `<title>` and `<meta description>` via async `generateMetadata`.
+- **Theme-Sync Pattern:** Passing the server-resolved `UniverseDefinition` into `<UniverseExperience />` and syncing `setTheme` + `setTypography` cleanly in `useEffect` lets the global WebGL `OmniverseCanvas` smoothly `Color.lerp()` between universes without unmounting or recreating the WebGL context!
+
+### 10. Multi-Plane CSS 3D Depth Diorama Without Extra WebGL Context Overhead
+- **GPU Context Budget Insight:** Browsers cap active WebGL contexts (~8–16 per tab). Since a Universe page already runs `OmniverseCanvas` + `HorizontalRunway` chapter `ShaderPlate`s, building `DepthDiorama` with hardware-accelerated CSS `perspective: 1200px` + `transform-style: preserve-3d` + `translate3d(..., Z)` delivers smooth multi-layer 3D depth parallax at **zero extra WebGL context cost**!
+- **Million-Image Lesson Reinforced:** In Stage 3–4 when a page can display dozens of shader cards, we will consolidate per-card WebGL renderers into a **single shared full-viewport Three.js scissor/canvas pass** (like Lenis + Curtains.js / WebGL DOM-sync) so even 50 visible shader cards use only **1 WebGL context total**!
+
+### 11. Global `Ctrl+K` Command Palette Across Nested App Router Routes
+- **Clean Decoupling:** Mounting `<CommandPalette />` once inside `src/app/layout.tsx` and listening for both `Ctrl+K` / `Cmd+K` AND a lightweight custom DOM event (`kayen:open-palette`) lets any header button on `/`, `/lab`, or `/universe/[slug]` trigger the spotlight jumper without prop-drilling or extra React context re-renders.
+
+---
+
+## Next Learning Targets (Day 4+)
+- [ ] Consolidating multiple per-card `ShaderPlate` WebGL canvases into a single shared viewport WebGL pass (crucial for million-image DOM/GPU virtualization!).
 - [ ] Designing matched-composition Nano Banana 3 pairs (*Gotham Noir Order vs. Jester Acid Chaos* / *Ancient Ruins vs. Peak Glory*) for `SplitCurtain`.
 - [ ] Wiring real PostgreSQL + Drizzle migrations + `pgvector` HNSW visual similarity queries.
 - [ ] Compiling our first `crates/kayen-wasm` Rust → WebAssembly real-time pixel-sort & particle module inside Next.js.

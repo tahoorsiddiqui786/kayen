@@ -11,6 +11,7 @@ import {
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeContext";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { CommandPalette } from "@/components/CommandPalette";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -91,6 +92,7 @@ export default function RootLayout({
       <body className="antialiased selection:bg-[var(--k-accent)] selection:text-black">
         <ThemeProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <CommandPalette />
         </ThemeProvider>
       </body>
     </html>

@@ -143,7 +143,7 @@ export function KayenPortal({
                 className="font-mono text-[10px] tracking-[0.22em] uppercase"
                 style={{ color: "var(--k-text-muted)" }}
               >
-                Omniverse // Stage 1
+                Omniverse // Stage 2
               </span>
             </div>
           </a>
@@ -168,6 +168,14 @@ export function KayenPortal({
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("kayen:open-palette"))}
+              className="hidden cursor-pointer rounded-full border px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.16em] uppercase transition hover:border-[var(--k-accent)] hover:text-[var(--k-accent)] lg:inline-flex"
+              style={{ borderColor: "var(--k-border)", color: "var(--k-text-muted)" }}
+            >
+              Ctrl+K Jump
+            </button>
             <AudioToggle />
             <button
               type="button"
@@ -664,28 +672,40 @@ export function KayenPortal({
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-2 border-t pt-4" style={{ borderColor: "var(--k-border)" }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTheme(u.defaultTheme, { syncTypography: false, fracture: u.slug === "gotham-anarchy" });
-                    setTypography(u.typography);
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t pt-4" style={{ borderColor: "var(--k-border)" }}>
+                <Link
+                  href={`/universe/${u.slug}`}
+                  className="rounded-full px-4 py-1.5 font-mono text-[10px] font-bold tracking-[0.16em] uppercase transition hover:scale-105"
+                  style={{
+                    backgroundColor: "var(--k-accent)",
+                    color: theme.polarity === "light" ? "#FFFFFF" : "#050507",
                   }}
-                  className="cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.16em] uppercase transition hover:border-[var(--k-accent)] hover:text-[var(--k-accent)]"
-                  style={{ borderColor: "var(--k-border)" }}
                 >
-                  Preview Vibe
-                </button>
-                {u.altTheme && (
+                  Enter Universe &rarr;
+                </Link>
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setTheme(u.altTheme!, { syncTypography: true, fracture: true })}
-                    className="cursor-pointer font-mono text-[10px] tracking-[0.16em] uppercase opacity-75 transition hover:opacity-100"
-                    style={{ color: "var(--k-accent-alt)" }}
+                    onClick={() => {
+                      setTheme(u.defaultTheme, { syncTypography: false, fracture: u.slug === "gotham-anarchy" });
+                      setTypography(u.typography);
+                    }}
+                    className="cursor-pointer rounded-full border px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] uppercase transition hover:border-[var(--k-accent)] hover:text-[var(--k-accent)]"
+                    style={{ borderColor: "var(--k-border)" }}
                   >
-                    Alt Polarity &rarr;
+                    Vibe
                   </button>
-                )}
+                  {u.altTheme && (
+                    <button
+                      type="button"
+                      onClick={() => setTheme(u.altTheme!, { syncTypography: true, fracture: true })}
+                      className="cursor-pointer font-mono text-[10px] tracking-[0.14em] uppercase opacity-75 transition hover:opacity-100"
+                      style={{ color: "var(--k-accent-alt)" }}
+                    >
+                      Alt
+                    </button>
+                  )}
+                </div>
               </div>
             </article>
           ))}
