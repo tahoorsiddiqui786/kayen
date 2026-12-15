@@ -1,0 +1,57 @@
+# GEMINI_LEARNED.md — Engineering Journal & Living AI Learnings
+
+> A living technical notebook maintained by Gemini throughout the **KAYEN** build. Every session logs real bugs solved, visual/shader techniques mastered, architectural insights, and art-direction discoveries so each daily commit compounds in quality.
+
+---
+
+## Session 1–2 Learnings (Days 1 & 2 — Commits `74ac39a` → `144bbbe`)
+
+### 1. Next.js 16 (Turbopack) on Windows + Native Server Packages (`pg`)
+- **What Happened:** Running `next build` (Next.js 16.5.1 Turbopack default) inside a restricted Windows sandbox threw `TurbopackInternalError: failed to create junction point ... .next/node_modules/pg-* (Access is denied, os error 5)`.
+- **What I Learned:** Turbopack creates Windows NTFS junction points inside `.next/node_modules/` for external server packages like `pg`, and `next/font/google` fetches Google Fonts over the network at build time.
+- **Takeaway:** Always verify TypeScript offline first (`npx tsc --noEmit`), and run production `next build` with full filesystem/network permissions on Windows.
+
+### 2. Automated Heavy-Image Pipeline (`sharp` + Color-DNA Extraction)
+- **What I Learned:** Raw AI-generated 1024px–1344px+ masters shouldn't be committed directly into Git or served raw. By building `scripts/process-assets.mjs` with `sharp`:
+  - Every raw file in git-ignored `raw-masters/` compiles into multi-width **AVIF** (`quality: 68`) + **WebP** (`quality: 86`) variants (`480w`, `960w`, `1600w`, `2400w` without upscaling).
+  - Generating a tiny `20px` WebP base64 `blurDataUrl` eliminates Cumulative Layout Shift (CLS) on heavy dark galleries.
+  - **Color-DNA Quantization Insight:** Naive pixel frequency picks only dark greys/blacks on moody dark imagery (`#030303`). Weighting quantized buckets by saturation (`count * (1 + sat * 1.35)`) with a minimum Euclidean RGB distance (`44`) surfaces genuine visual accents (like molten gold `#DDBC9C` and cosmic cyan `#3D627C` on `portal-hero`) alongside deep blacks.
+  - **Future Scale Upgrade:** For Stage 3–4 (millions of images), migrate color-DNA math from RGB distance to perceptual **OKLab vectors** stored in `pgvector` HNSW indexes.
+
+### 3. GPU-Accelerated GLSL Shaders (`ShaderPlate.tsx`)
+- **Aspect-Ratio Cover Mapping in GLSL:** Standard UV coordinates stretch non-square textures onto arbitrary containers. Computing a `coverUv(vUv, uResolution, uTexSize)` transform directly inside the fragment shader mimics CSS `object-fit: cover` cleanly on GPU.
+- **6 Distinct Cinematic Looks in One Pass:**
+  - *Liquid Ripple:* Radial sine wave attenuated by exponential falloff `exp(-dist * 5.2)` driven by smooth-lerped pointer coordinates.
+  - *Anamorphic Teal-Orange:* Luminance-blended shadow/highlight split + horizontal Gaussian-style flare aligned to pointer Y (`exp(-abs(vUv.y - uMouse.y) * 32.0)`).
+  - *CineStill 800T Halation:* Multi-tap highlight sampling pushing bright areas into red-orange bloom + animated hash film grain.
+  - *Voronoi Chaos Glass Fracture:* 3×3 cell-neighborhood Voronoi distance difference (`secondDist - minDist`) creates sharp glowing glass shard cracks + per-cell UV displacement + amplified RGB chromatic split.
+  - *Spider-Verse Halftone Pop:* Rotated Ben-Day dot screen (`0.52 rad`) + finite-difference luminance edge detection for graphic-novel ink outlines.
+- **Million-Image Memory Rule:** Always guard async `TextureLoader` callbacks with a `disposed` boolean so fast route switches never leak unmounted GPU textures, and explicitly call `texture.dispose()`, `geometry.dispose()`, `material.dispose()`, and `renderer.dispose()` on unmount.
+
+### 4. Dynamic Multi-Theme & Kinetic Typography Choreography
+- **What I Learned:** Switching 14 radically different visual polarities (from pitch obsidian to blinding alabaster white, VHS CRT scanlines, Comic Halftone dots, and Jester Acid Chaos) stays lag-free when driven by CSS custom properties (`--k-bg`, `--k-accent`, etc.) on `<html>` + a live Three.js `Color.lerp()` loop in `OmniverseCanvas.tsx`.
+- **Lenis + GSAP Sync:** Driving `lenis.raf()` directly inside `gsap.ticker` with `gsap.ticker.lagSmoothing(0)` keeps ScrollTrigger pinning and scroll-velocity CSS variables (`--scroll-velocity`) locked to the exact same animation frame.
+
+### 5. Zero-Bloat Procedural Web Audio API
+- **What I Learned:** Loading large ambient MP3 loops bloats page payloads. A dual-oscillator harmonic drone + filtered brown-ish noise generator + slow breathing LFO built directly with native `AudioContext` weighs ~3KB of TypeScript, uses zero bandwidth, respects browser autoplay policies (starts muted), and smoothly morphs frequencies (`setTargetAtTime`) whenever the user switches between any of the 14 themes.
+
+### 6. Nano Banana 3 Art Direction & Quota Pacing
+- **What Worked Best:** Specifying concrete optical physics (`Hasselblad X2D 100MP`, `IMAX 70mm anamorphic`, `105mm focus-stacked macro`), pitch-black `#050507` studio void backgrounds for sculpted medallions, and `"zero text"` yields clean museum-grade logos and emblems that blend naturally into dark UIs.
+- **Quota Lesson:** Generating 7 high-res images in rapid parallel burst hit HTTP `429 RESOURCE_EXHAUSTED` (~5h cooldown) after 3 masters.
+- **Better Daily Rhythm:** Pace Nano Banana 3 batches to **3–6 focused masters per session** (e.g., 1 chapter + 1 medallion drop per day) so daily commits stay steady without quota stalls.
+
+### 7. Architecture Lessons for Million-Image Scale
+- Never use `OFFSET` pagination in PostgreSQL at 1M+ rows — always use indexed cursor/keyset pagination `(created_at, id)`.
+- Keep Git lean: brand assets in Git, mass imagery in **Cloudflare R2** (\$0 egress) fed by a concurrent **Go (`libvips`) Media Service** with pHash deduplication and DZI pyramidal tiles for 100MP deep zoom.
+- **Rust → WebAssembly (`crates/kayen-wasm`)** beats Go for browser-side compute (100KB vs 2–10MB binaries), making it ideal for 100k-particle photo shatter and real-time 4K pixel-sort glitching inside `/lab`.
+
+### 8. Creative Ethics & Respectful Direction
+- Baked strict **Zero Religious Disrespect** and **Zero Nudity / Obscenity** guardrails permanently into `ROADMAP.md`, `PROGRESS.md`, and future Stage 4 automated moderation pipelines — keeping every visual universe dignified, inclusive, and museum-grade.
+
+---
+
+## Next Learning Targets (Day 3+)
+- [ ] Building modular dynamic `/universe/[slug]` theme & layout transitions without flash-of-unstyled-theme (FOUT).
+- [ ] Designing matched-composition Nano Banana 3 pairs (*Gotham Noir Order vs. Jester Acid Chaos* / *Ancient Ruins vs. Peak Glory*) for `SplitCurtain`.
+- [ ] Wiring real PostgreSQL + Drizzle migrations + `pgvector` HNSW visual similarity queries.
+- [ ] Compiling our first `crates/kayen-wasm` Rust → WebAssembly real-time pixel-sort & particle module inside Next.js.
