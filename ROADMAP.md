@@ -1,40 +1,60 @@
-# KAYEN — The Infinite Visual Omniverse (Living Roadmap)
+# KAYEN — The Million-Image Visual Omniverse (Living Roadmap)
 
-**Stack:** Next.js (App Router) · TypeScript · Tailwind CSS v4 · GSAP · Lenis · Three.js / GLSL · PostgreSQL (Drizzle ORM) · Sharp AVIF/WebP Pipeline · Nano Banana 3 Bespoke Imagery
-
----
-
-## Core Architectural Principles
-1. **Infinite Plug-in Multiverse:** Every Universe lives cleanly under `src/universes/` with its own theme DNA, typography mode, shader profile, and chapters. Drop a new crazy world in any daily commit.
-2. **100% Bespoke Visual Craft:** Logos, sculpted dimension medallions, surface textures, and high-res photography plates crafted via Nano Banana 3 — zero generic stock icons.
-3. **14 Visual Themes & 8 Kinetic Typography Systems:** Instant live morphing across dark obsidian, electric neon, abyssal blue, jester acid chaos, blinding alabaster, spice dune, aerochrome pink-cobalt, comic halftone, glacial arctic, Y3K chrome, thermal, baroque Kashmiri jewel, VHS liminal, and pure exoverse void.
-4. **60 FPS Heavy-Image Discipline:** All raw Nano Banana PNG masters go in `raw-masters/` (git-ignored) and compile via `npm run assets:process` into multi-width AVIF/WebP + BlurHash + 5-color Color-DNA JSON manifest.
+**Upgraded Scale Stack:**
+- **Frontend & Motion:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger, Flip) · Lenis · Three.js / Custom GLSL · Web Audio API
+- **Browser Native Compute:** Rust → WebAssembly (`crates/kayen-wasm` — 100k-particle physics, 4K pixel-sort glitch, client-side OKLab & poster encoder)
+- **Database & Vector AI:** PostgreSQL · Drizzle ORM · `pgvector` (HNSW CLIP semantic & OKLab color-DNA search) · Redis
+- **Million-Image Media Engine:** Sharp (Stage 0–1) → **Go Media Microservice (`services/media-go` + `libvips`)** + **Cloudflare R2 Zero-Egress CDN** + **DZI 100MP Deep-Zoom Tiles**
+- **Bespoke Visual Craft:** Nano Banana 3 (logos, sculpted medallions, surface textures, matched reality pairs, heavy photography)
 
 ---
 
-## Modular Stages (Commit At Your Own Endless Pace)
+## Creative Ethics & Content Guardrails (Non-Negotiable)
+- **Respect for All Faiths:** Never generate, curate, or publish any image, theme, or caption that disrespects or hurts anyone's religious sentiments, sacred symbols, or beliefs. Heritage and sacred architecture are portrayed strictly with dignity and reverence.
+- **Zero Nudity / Obscenity:** Strictly no nude, sexually explicit, vulgar, or obscene imagery in any universe (including `HAUTE` fashion editorial, `ANTIQUITY`, or `/lab`). Keep all visuals 100% tasteful, artistic, and clean.
+- **Scale Moderation:** Enforce safety/NSFW filtering in the Stage 4 `services/media-go` ingestion pipeline for any future uploads or AI generations.
 
-### Stage 0 — Foundation & Bespoke Brand DNA
-- [x] Next.js App Router + TypeScript + Tailwind + GSAP + Lenis + Three.js + Drizzle PostgreSQL setup
-- [x] Bespoke Nano Banana 3 Brand Crest, Portal Panorama & 5 Macro-Dimension Sculpted Medallions
-- [x] Automated Sharp AVIF/WebP + BlurHash + Color-DNA Asset Pipeline (`npm run assets:process`)
-- [x] Dynamic Multi-Theme & Kinetic Typography Engine + WebGL Reactive Omniverse Portal
+---
 
-### Stage 1 — Cinema Motion & GLSL Shader Core
-- [ ] FLIP Fullscreen Cinema Theatre Lightbox (with Color-DNA & EXIF inspector)
-- [ ] Custom GLSL Hover Distortion, Scroll-Velocity RGB Chromatic Split & Live LUT Color Grader
-- [ ] Order-vs-Chaos Reality Fracture Glitch Transition
-- [ ] Split-Curtain Time/Reality Comparison Slider & 100MP Optical Magnifying Loupe
-- [ ] Multi-Layer 3D Depth Parallax Diorama & Horizontal Editorial Runway
+## Architectural Scale Rules (100 → 1,000,000+ Plates at 60 FPS)
+1. **Strict Virtualization:** Max ~30–50 mounted DOM cards & ≤12 live WebGL textures at any time (`texture.dispose()` on exit).
+2. **Cursor/Keyset Pagination Only:** Zero `OFFSET` queries — constant-time infinite scroll even at plate #1,000,000.
+3. **Zero-Egress Media Delivery:** Local `public/assets` for Stage 0–1 brand assets; **Go Media Engine → Cloudflare R2 Edge CDN** for mass imagery.
+4. **3-Tier Progressive Reveal:** Inline BlurDataURL/ThumbHash (0ms) → Responsive AVIF/WebP → 2400w / DZI Deep-Zoom Tiles.
+5. **Infinite Plug-in Multiverse:** Every Universe lives under `src/universes/<slug>/` — drop a new crazy world in any daily commit.
 
-### Stage 2 — Endless Deep Universe Drops (5 Macro-Dimensions, 15+ Universes)
-- [ ] **Dimension I — Earth & Craft:** `LENS` · `ANTIQUITY` · `MONOLITH` · `KASHIR` · `TERRA`
-- [ ] **Dimension II — Speed & Couture:** `VELOCE` · `HAUTE`
-- [ ] **Dimension III — Cinema & Multiverse:** `GOTHAM & ANARCHY` · `TITANS & MULTIVERSE` · `AUTEUR CINEMA`
-- [ ] **Dimension IV — Cosmos & Beyond:** `COSMOS` · `EXOVERSE (Outside the Universe / 4D)`
-- [ ] **Dimension V — Hypothetical & Dream:** `WHAT-IF REALITIES` · `AETHER & DREAMCORE`
+---
 
-### Stage 3 — PRISM Unification & Infinite `/lab`
-- [ ] PostgreSQL-backed `PRISM` Cross-Universe Color-DNA Vault & Virtualized Masonry
-- [ ] "Pick 5 -> High-Res Moodboard Poster" Composer & Exporter
-- [ ] Universe Mashup Collisions & Experimental `/lab` (Particle Shatter, 3D Cylinder, Audio-Reactive Shaders, Live AI Studio)
+## Modular Stages (Endless Daily-Commit Flow)
+
+### Stage 0 — Foundation & Bespoke Brand DNA *(DONE — Commit `74ac39a`)*
+- [x] Next.js 16 + TypeScript + Tailwind v4 + GSAP + Lenis + Three.js + Drizzle PostgreSQL + Sharp
+- [x] Bespoke Nano Banana 3 Brand Crest, Omniverse Hero Panorama & Dimension II Sculpted Medallion
+- [x] Automated Sharp AVIF/WebP + BlurDataURL + 5-Color DNA Pipeline (`npm run assets:process`)
+- [x] 14 Visual Themes + 8 Kinetic Typography Engines + Reactive Three.js WebGL Portal
+
+### Stage 1 — Cinema Motion, GLSL Shaders & Spatial Audio
+- [ ] Remaining 4 Nano Banana 3 Dimension Sculpted Medallions (`earth`, `cinema`, `exoverse`, `whatif`)
+- [ ] FLIP Fullscreen Cinema Theatre Viewer (with Color-DNA, EXIF & keyboard navigation)
+- [ ] Custom GLSL Shaders (Liquid Hover Ripple, Live Film-Stock LUTs, Cracked-Glass Chaos Fracture, Comic Halftone)
+- [ ] Interactive Comparison & Zoom Kit (Split-Curtain Time/Reality Slider, 100MP Optical Loupe, 3D Depth Parallax, Horizontal Runway)
+- [ ] Zero-Bloat Web Audio API Ambient Soundscape Controller
+
+### Stage 2 — Endless Deep Universe Drops (5 Macro-Dimensions, 14+ Universes)
+- [ ] Modular `/universe/[slug]` dynamic renderer + PostgreSQL seed/sync
+- [ ] **Dimension III (Cinema & Chaos):** `GOTHAM & ANARCHY` · `TITANS & MULTIVERSE` · `AUTEUR CINEMA`
+- [ ] **Dimension IV (Cosmos & Beyond):** `EXOVERSE 4D (Outside the Universe)` · `COSMOS`
+- [ ] **Dimension V (Hypothetical & Dream):** `WHAT-IF REALITIES` · `AETHER & DREAMCORE`
+- [ ] **Dimension I (Earth & Craft):** `LENS` · `KASHIR` · `ANTIQUITY` · `MONOLITH` · `TERRA`
+- [ ] **Dimension II (Speed & Couture):** `VELOCE` · `HAUTE`
+
+### Stage 3 — Rust WASM Engine (`crates/kayen-wasm`) & `pgvector` AI Brain
+- [ ] Enable `pgvector` HNSW indexes (`clip_embedding`, `oklab_color_vec`) + cursor-paginated `/api/plates`
+- [ ] Build `crates/kayen-wasm` (Rust → WASM): 100k-particle photo shatter, 4K pixel-sort glitch lab, high-res Moodboard Poster exporter
+- [ ] Launch `PRISM` Virtualized Infinite Masonry Vault + Color-DNA Wheel + Visual Similarity Search
+
+### Stage 4 — Million-Image Scale (`services/media-go` + Cloudflare R2 + Redis)
+- [ ] Build `services/media-go` (Go + `libvips` goroutine workers): bulk ingestion, pHash deduplication, AVIF/WebP + ThumbHash + DZI 100MP Deep-Zoom Tiler
+- [ ] Integrate **Cloudflare R2** zero-egress object storage + Edge CDN + **Redis** hot feed & vector caching
+- [ ] Partition PostgreSQL `plates` table for multi-million row performance
+- [ ] Open `/lab` Experimental Playground (Audio-Reactive Shaders, 3D Cylinder Gallery, Live Nano Banana Studio, Kiosk Mode)
