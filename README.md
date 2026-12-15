@@ -86,8 +86,10 @@ npm run dev
 
 Open:
 - **`http://localhost:3000`** — KAYEN Omniverse Portal, 14-Theme & 8-Typography Console, Stage 1 GLSL Core & Vault
+- **`http://localhost:3000/prism`** — PRISM Cross-Universe OKLab Color-DNA Vault & 1600×2000 Moodboard Poster Studio
+- **`http://localhost:3000/universe/gotham-anarchy`** *(and 13 other `/universe/[slug]` worlds!)* — Deep SSG Universe Experiences
 - **`http://localhost:3000/lab`** — Dedicated Infinite Visual Laboratory
-- **`http://localhost:3000/api/health`** — Runtime & PostgreSQL health status
+- **`http://localhost:3000/api/health`** · **`/api/plates`** · **`/api/moodboards`** — Runtime, Cursor-Paginated Search & Persistence APIs
 
 ### Database Commands (Drizzle ORM + PostgreSQL)
 

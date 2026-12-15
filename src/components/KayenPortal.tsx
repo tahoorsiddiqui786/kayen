@@ -143,14 +143,14 @@ export function KayenPortal({
                 className="font-mono text-[10px] tracking-[0.22em] uppercase"
                 style={{ color: "var(--k-text-muted)" }}
               >
-                Omniverse // Stage 2
+                Omniverse // Stage 3
               </span>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-6 font-mono text-xs tracking-[0.18em] uppercase md:flex">
+          <nav className="hidden items-center gap-5 font-mono text-xs tracking-[0.18em] uppercase md:flex">
             <a href="#theme-console" className="opacity-80 transition hover:opacity-100">
-              Themes (14)
+              Themes
             </a>
             <a href="#cinema-core" className="opacity-80 transition hover:opacity-100">
               GLSL Core
@@ -159,11 +159,17 @@ export function KayenPortal({
               Universes (14)
             </a>
             <Link
-              href="/lab"
+              href="/prism"
               className="font-bold transition hover:opacity-100"
               style={{ color: "var(--k-accent)" }}
             >
-              /lab &nearr;
+              PRISM Vault &nearr;
+            </Link>
+            <Link
+              href="/lab"
+              className="opacity-80 transition hover:opacity-100"
+            >
+              /lab
             </Link>
           </nav>
 
@@ -307,15 +313,25 @@ export function KayenPortal({
           >
             Explore 14 Universes
           </a>
-          <a
-            href="#theme-console"
-            className="rounded-full border px-7 py-3 font-mono text-xs tracking-[0.2em] uppercase backdrop-blur-md transition-colors hover:border-[var(--k-accent)]"
+          <Link
+            href="/prism"
+            className="rounded-full border px-7 py-3 font-mono text-xs font-bold tracking-[0.2em] uppercase backdrop-blur-md transition-colors hover:border-[var(--k-accent)] hover:text-[var(--k-accent)]"
             style={{
               borderColor: "var(--k-border)",
               backgroundColor: "var(--k-surface)",
             }}
           >
-            Morph Theme &amp; Text Engine
+            Open PRISM Vault &nearr;
+          </Link>
+          <a
+            href="#theme-console"
+            className="rounded-full border px-6 py-3 font-mono text-xs tracking-[0.2em] uppercase backdrop-blur-md transition-colors hover:border-[var(--k-accent)]"
+            style={{
+              borderColor: "var(--k-border)",
+              backgroundColor: "var(--k-surface)",
+            }}
+          >
+            Themes &amp; Text
           </a>
         </div>
       </section>

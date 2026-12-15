@@ -63,6 +63,13 @@ export function CommandPalette() {
         run: () => router.push("/"),
       },
       {
+        id: "nav-prism",
+        group: "Navigate",
+        title: "PRISM Color-DNA Vault & Moodboard Studio",
+        subtitle: "Search by OKLab hex color & export 1600x2000 PNG posters (/prism)",
+        run: () => router.push("/prism"),
+      },
+      {
         id: "nav-lab",
         group: "Navigate",
         title: "Experimental /lab Sandbox",

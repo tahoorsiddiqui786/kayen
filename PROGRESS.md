@@ -4,52 +4,59 @@
 
 ---
 
-## Current Checkpoint (End of Day 3 — 2026-12-15)
+## Current Checkpoint (End of Day 4 — 2026-12-15)
 - **Active Branch:** `main` → `git@github.com:tahoorsiddiqui786/kayen.git`
-- **Active Routes Built & SSG-Verified:** `/` · `/lab` · `/api/health` · **All 14 `/universe/[slug]` pages** (`/universe/gotham-anarchy`, `/universe/titans-multiverse`, `/universe/auteur-cinema`, `/universe/exoverse`, `/universe/cosmos`, `/universe/what-if`, `/universe/aether-dreamcore`, `/universe/lens`, `/universe/kashir`, `/universe/antiquity`, `/universe/monolith`, `/universe/terra`, `/universe/veloce`, `/universe/haute`)
+- **Active Routes Built & Verified:**
+  - `/` (Omniverse Portal — 14 Themes, 8 Typography Engines, Stage 1 GLSL Core, 5 Macro-Dimensions, 14 Universes)
+  - `/prism` (**PRISM Cross-Universe OKLab Color-DNA Vault & 1600×2000 Editorial Moodboard Poster Studio**)
+  - `/lab` (Infinite Experimental Sandbox)
+  - `/universe/[slug]` (**All 14 SSG Universe pages**)
+  - `/api/health` · `/api/plates` (cursor-paginated + OKLab ranking) · `/api/moodboards` (`GET`/`POST`)
 
 ---
 
-## START HERE NEXT SESSION (Day 4 Exact Resume Order)
+## START HERE NEXT SESSION (Day 5 Exact Resume Order)
 
 ### Step A — Bespoke Nano Banana 3 Visual Drop #1 *(Once 5h Quota Resets)*
-- [ ] **1. Finish Remaining 4 Dimension Sculpted Medallions** (keep batches to 3–4 images to stay smooth with quota):
+- [ ] **1. Generate Remaining 4 Dimension Sculpted Medallions** (keep batches to 3–4 images):
   - `raw-masters/brand/medallion-earth.jpg` (Dimension I — Earth, Heritage & Kashir Craft)
   - `raw-masters/brand/medallion-cinema.jpg` (Dimension III — Gotham Noir & Acid Chaos)
   - `raw-masters/brand/medallion-exoverse.jpg` (Dimension IV — Cosmos & 4D Tesseract)
   - `raw-masters/brand/medallion-whatif.jpg` (Dimension V — Liquid Mercury & Upside-Down Temple)
-  - Run `npm run assets:process` and wire all 5 real medallions into `src/components/KayenPortal.tsx` & `UniverseExperience.tsx`.
+  - Run `npm run assets:process` and wire all 5 real medallions into `KayenPortal.tsx` & `UniverseExperience.tsx`.
 - [ ] **2. First Dedicated Universe Image Set (`GOTHAM & ANARCHY` or `EXOVERSE 4D`):**
   - Generate matched Nano Banana 3 chapter hero plates + matched *Order vs. Chaos* pair for `SplitCurtain`!
-  - Wire per-universe & per-chapter asset keys directly into `src/universes/registry.ts` so every Universe displays its own dedicated Nano Banana plates instead of the shared portal backdrop.
+  - Wire per-universe & per-chapter asset keys into `src/universes/registry.ts` & `src/lib/prismCatalog.ts`.
 
-### Step B — PostgreSQL Persistence & Visual QA
+### Step B — Rust WASM (`/lab`) & Real PostgreSQL Connection
 - [ ] **3. Connect Real PostgreSQL Database:**
   - Create `.env.local` from `.env.example` with real `DATABASE_URL` (local Postgres or Neon/Supabase).
-  - Run `npm run db:push`, write `scripts/seed-db.ts` to sync `UNIVERSES_REGISTRY` + `asset-manifest.json` into Postgres, and verify `/api/health` → `"database": "connected"`.
-- [ ] **4. Live Browser Visual QA (`http://localhost:3000`, `/lab`, `/universe/gotham-anarchy`, `/universe/exoverse`):**
-  - Test `Ctrl+K` Command Palette, 14 themes, 8 typography modes, 3D Depth Diorama, Horizontal Runway, GLSL shaders, Optical Loupe, Split-Curtain, and Web Audio.
-
-### Step C — Stage 3 Kickoff (`PRISM` Vault + `pgvector` + Rust WASM)
-- [ ] Build `/prism` cross-universe Color-DNA Masonry Vault with cursor pagination + `crates/kayen-wasm` Rust → WebAssembly module.
+  - Run `npm run db:push` and `npm run db:seed`, confirm `/api/health` returns `"database": "connected"`.
+- [ ] **4. Build `crates/kayen-wasm` (Rust → WebAssembly) or WebGL 50,000-Particle Photo Shatter in `/lab`:**
+  - Add real-time 4K Pixel-Sort Chaos Glitch + Interactive Particle Photo Disintegration experiment in `/lab`!
+- [ ] **5. Live Browser Visual QA:**
+  - Inspect `/`, `/prism`, `/lab`, and `/universe/gotham-anarchy` in browser (`npm run dev`).
 
 ---
 
 ## Completed Session Log
 
 ### Day 1 — Stage 0 Foundation (`74ac39a`, `c155370`)
-- Bootstrapped **KAYEN** (`Next.js 16 App Router + TypeScript + Tailwind v4 + GSAP + Lenis + Three.js + Drizzle PostgreSQL + Sharp`).
-- Generated & processed 3 bespoke **Nano Banana 3** brand masters (`kayen-crest`, `portal-hero`, `medallion-veloce`) → multi-width AVIF/WebP + BlurDataURL + 5-color Hex DNA manifest.
-- Built **14 Visual Themes**, **8 Kinetic Typography Systems**, Three.js WebGL Aurora Canvas, Lenis+GSAP smooth scroll, Million-Image Scale `ROADMAP.md`, and **Creative Ethics Charter**.
+- Bootstrapped **KAYEN** (`Next.js 16 + TypeScript + Tailwind v4 + GSAP + Lenis + Three.js + Drizzle PostgreSQL + Sharp`).
+- Generated & processed 3 bespoke **Nano Banana 3** brand masters (`kayen-crest`, `portal-hero`, `medallion-veloce`) → AVIF/WebP + BlurDataURL + Color-DNA manifest.
+- Built 14 Visual Themes, 8 Kinetic Typography Engines, Three.js WebGL Aurora Canvas, Million-Image `ROADMAP.md`, and **Creative Ethics Charter**.
 
 ### Day 2 — Stage 1 Cinema & GLSL Shader Core (`749a45d`, `144bbbe`, `5e2b1c7`)
-- Built 6-mode GPU **GLSL `ShaderPlate`**, **100MP `OpticalLoupe`**, draggable **`SplitCurtain`** reality slider, GSAP **`CinemaLightbox`**, zero-bloat **`Web Audio API`** ambient soundscape, standalone **`/lab`** route, rich `README.md`, and `GEMINI_LEARNED.md`.
+- Built 6-mode GPU **GLSL `ShaderPlate`**, **100MP `OpticalLoupe`**, draggable **`SplitCurtain`**, GSAP **`CinemaLightbox`**, **`Web Audio API`** ambient soundscape, `/lab`, `README.md`, and `GEMINI_LEARNED.md`.
 
-### Day 3 — Stage 2 Modular 14-Universe Engine & Command Palette
-- Built statically pre-rendered **`/universe/[slug]`** experience for **all 14 Universes** (`generateStaticParams` + per-universe SEO metadata + automatic Theme/Typography/Audio morphing on entry + live Polarity Flip).
-- Built **Multi-Layer 3D `DepthDiorama`** (pointer-driven CSS 3D perspective multi-plane stage) & **`HorizontalRunway`** (snap editorial chapter gallery with per-chapter GLSL shader grades, camera specs & lore).
-- Built global **`Ctrl+K` Omniverse Command Palette** (`CommandPalette.tsx`) for instant jump across all 14 Universes, 14 Themes, 8 Typography Engines, Portal, and `/lab`.
-- Wired direct **`Enter Universe →`** links on every Portal Universe card.
+### Day 3 — Stage 2 Modular 14-Universe Engine (`619f57b`)
+- Built statically pre-rendered **`/universe/[slug]`** experience for all 14 Universes, 3D **`DepthDiorama`**, **`HorizontalRunway`**, and global **`Ctrl+K` Omniverse Command Palette**.
+
+### Day 4 — Stage 3 `PRISM` Vault, OKLab Color-DNA & Moodboard Poster Studio
+- Built Bjorn Ottosson **OKLab Perceptual Color-DNA Engine** (`src/lib/colorMath.ts`) + unified cross-universe catalog (`src/lib/prismCatalog.ts`).
+- Upgraded PostgreSQL `plates` schema with `pHash`, `oklab_l/a/b`, and composite `(created_at, id)` cursor pagination index + `scripts/seed-db.mjs`.
+- Built cursor-paginated **`/api/plates`** & **`/api/moodboards`** REST APIs with graceful local fallback before DB setup.
+- Built **`/prism` Cross-Universe Color-DNA Vault** (12 signature swatches, custom hex wheel, live `% OKLAB` similarity badges, Portal Roulette, Masonry Grid) + **"Pick 5 → 1600×2000 High-Res PNG Editorial Poster Studio"** (`PosterComposerModal.tsx`).
 
 ---
 

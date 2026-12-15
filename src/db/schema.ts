@@ -4,9 +4,11 @@ import {
   text,
   varchar,
   integer,
+  doublePrecision,
   jsonb,
   timestamp,
   boolean,
+  index,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
@@ -70,30 +72,44 @@ export interface PlateExif {
   realityState?: string; // e.g., "ORDER", "CHAOS", "RUINS", "GLORY", "INFRARED", "4D"
 }
 
-export const plates = pgTable("plates", {
-  id: serial("id").primaryKey(),
-  universeId: integer("universe_id")
-    .notNull()
-    .references(() => universes.id, { onDelete: "cascade" }),
-  chapterId: integer("chapter_id").references(() => chapters.id, {
-    onDelete: "set null",
-  }),
-  slug: varchar("slug", { length: 120 }).notNull(),
-  title: varchar("title", { length: 180 }).notNull(),
-  caption: text("caption"),
-  aestheticTag: varchar("aesthetic_tag", { length: 64 }).notNull(),
-  pairGroupId: varchar("pair_group_id", { length: 96 }), // Links Ruins<->Glory or Order<->Chaos matched pairs
-  pairRole: varchar("pair_role", { length: 32 }), // e.g., "before" | "after" | "foreground" | "midground" | "background"
-  srcBase: text("src_base").notNull(), // Base path inside public/assets or CDN
-  width: integer("width").notNull(),
-  height: integer("height").notNull(),
-  blurDataUrl: text("blur_data_url"),
-  colorDna: jsonb("color_dna").$type<PlateColorDna>().notNull(),
-  exif: jsonb("exif").$type<PlateExif>().default({}).notNull(),
-  tags: jsonb("tags").$type<string[]>().default([]).notNull(),
-  likesCount: integer("likes_count").default(0).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+export const plates = pgTable(
+  "plates",
+  {
+    id: serial("id").primaryKey(),
+    universeId: integer("universe_id")
+      .notNull()
+      .references(() => universes.id, { onDelete: "cascade" }),
+    chapterId: integer("chapter_id").references(() => chapters.id, {
+      onDelete: "set null",
+    }),
+    slug: varchar("slug", { length: 120 }).notNull(),
+    title: varchar("title", { length: 180 }).notNull(),
+    caption: text("caption"),
+    aestheticTag: varchar("aesthetic_tag", { length: 64 }).notNull(),
+    pairGroupId: varchar("pair_group_id", { length: 96 }), // Links Ruins<->Glory or Order<->Chaos matched pairs
+    pairRole: varchar("pair_role", { length: 32 }), // e.g., "before" | "after" | "foreground" | "midground" | "background"
+    pHash: varchar("p_hash", { length: 32 }), // Perceptual hash for million-image deduplication (Stage 4 Go Media Engine)
+    srcBase: text("src_base").notNull(), // Base path inside public/assets or Cloudflare R2 CDN
+    width: integer("width").notNull(),
+    height: integer("height").notNull(),
+    blurDataUrl: text("blur_data_url"),
+    colorDna: jsonb("color_dna").$type<PlateColorDna>().notNull(),
+    // Perceptual OKLab coordinates for fast perceptual color-distance queries (pgvector HNSW upgrade in Stage 3b)
+    oklabL: doublePrecision("oklab_l").default(0).notNull(),
+    oklabA: doublePrecision("oklab_a").default(0).notNull(),
+    oklabB: doublePrecision("oklab_b").default(0).notNull(),
+    exif: jsonb("exif").$type<PlateExif>().default({}).notNull(),
+    tags: jsonb("tags").$type<string[]>().default([]).notNull(),
+    likesCount: integer("likes_count").default(0).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    // Constant-time keyset/cursor pagination index for 1,000,000+ plates (never OFFSET!)
+    index("plates_cursor_idx").on(table.createdAt, table.id),
+    index("plates_universe_idx").on(table.universeId),
+    index("plates_phash_idx").on(table.pHash),
+  ]
+);
 
 export const moodboards = pgTable("moodboards", {
   id: serial("id").primaryKey(),

@@ -49,10 +49,12 @@
   - **Dimension I (Earth & Craft):** `LENS` · `KASHIR` · `ANTIQUITY` · `MONOLITH` · `TERRA`
   - **Dimension II (Speed & Couture):** `VELOCE` · `HAUTE`
 
-### Stage 3 — Rust WASM Engine (`crates/kayen-wasm`) & `pgvector` AI Brain
-- [ ] Enable `pgvector` HNSW indexes (`clip_embedding`, `oklab_color_vec`) + cursor-paginated `/api/plates`
-- [ ] Build `crates/kayen-wasm` (Rust → WASM): 100k-particle photo shatter, 4K pixel-sort glitch lab, high-res Moodboard Poster exporter
-- [ ] Launch `PRISM` Virtualized Infinite Masonry Vault + Color-DNA Wheel + Visual Similarity Search
+### Stage 3 — `PRISM` Vault, OKLab/pgvector AI Brain & Rust WASM *(Day 4 LIVE!)*
+- [x] Upgraded PostgreSQL `plates` schema with `pHash` deduplication, perceptual OKLab coordinates (`oklab_l/a/b`), and composite `(created_at, id)` cursor-pagination indexes + `scripts/seed-db.mjs`
+- [x] Cursor-paginated `/api/plates` (perceptual OKLab color ranking + dimension/universe/text search) & `/api/moodboards` REST endpoints
+- [x] Launched **`/prism` Cross-Universe Color-DNA Vault** (12 signature swatches + custom hex color wheel + Portal Roulette + Masonry Grid + **"Pick 5 → 1600×2000 High-Res PNG Editorial Poster Studio"**)
+- [ ] Enable `pgvector` HNSW CLIP semantic embeddings once real PostgreSQL instance is attached
+- [ ] Build `crates/kayen-wasm` (Rust → WASM): 100k-particle photo shatter & 4K real-time pixel-sort glitch lab inside `/lab`
 
 ### Stage 4 — Million-Image Scale (`services/media-go` + Cloudflare R2 + Redis)
 - [ ] Build `services/media-go` (Go + `libvips` goroutine workers): bulk ingestion, pHash deduplication, AVIF/WebP + ThumbHash + DZI 100MP Deep-Zoom Tiler

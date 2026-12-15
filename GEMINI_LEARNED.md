@@ -65,7 +65,21 @@
 
 ---
 
-## Next Learning Targets (Day 4+)
+## Session 4 Learnings (Day 4 — `PRISM` OKLab Color-DNA Vault, Cursor APIs & 1600×2000 Poster Studio)
+
+### 12. Why Perceptual OKLab Beats Naive RGB Distance for Color Search
+- **What I Learned:** Computing color similarity in raw sRGB (`Math.hypot(dr, dg, db)`) produces visually wrong matches (e.g., matching muddy brown to dark purple) because human vision is non-linear across hue and luminance. Converting hex → Linear RGB → Bjorn Ottosson's **OKLab** (`L, a, b`) space makes Euclidean distance match true human perception across all 14 Universes.
+- **Database Scale Alignment:** Storing `oklab_l`, `oklab_a`, `oklab_b` directly on `plates` alongside a composite `(created_at, id)` B-tree index means our PostgreSQL schema is ready for constant-time keyset cursor pagination AND direct migration to `pgvector` HNSW indexes at 1,000,000+ plates.
+
+### 13. Graceful DB-Optional API Architecture (`postgresql` ↔ `omniverse-catalog`)
+- **What I Learned:** Designing `/api/plates` and `/api/moodboards` so they run seamlessly against PostgreSQL when `DATABASE_URL` is live AND fall back cleanly to our typed catalog / `localStorage` archive when running locally without Postgres removes setup friction while preserving the exact same API contract for production scale.
+
+### 14. Client-Side 1600×2000 Editorial Poster Generation on Canvas2D
+- **What I Learned:** By writing an adaptive 1-to-5-slot asymmetric magazine grid calculator + `drawCoverImage` (computing `sx/sy/sw/sh` aspect-cover crops inside `ctx.roundRect` clip paths) on a 1600×2000 `<canvas>`, users can compose and download print-ready high-res moodboard PNGs with unified Color-DNA swatch strips instantaneously at **zero server CPU/bandwidth cost**.
+
+---
+
+## Next Learning Targets (Day 5+)
 - [ ] Consolidating multiple per-card `ShaderPlate` WebGL canvases into a single shared viewport WebGL pass (crucial for million-image DOM/GPU virtualization!).
 - [ ] Designing matched-composition Nano Banana 3 pairs (*Gotham Noir Order vs. Jester Acid Chaos* / *Ancient Ruins vs. Peak Glory*) for `SplitCurtain`.
 - [ ] Wiring real PostgreSQL + Drizzle migrations + `pgvector` HNSW visual similarity queries.
