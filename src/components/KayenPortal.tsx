@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -15,6 +16,9 @@ import type { ProcessedAsset } from "@/lib/assets";
 import { useKayenTheme } from "./ThemeContext";
 import { OmniverseCanvas } from "./OmniverseCanvas";
 import { BespokeImage } from "./BespokeImage";
+import { AudioToggle } from "./cinema/AudioToggle";
+import { StageOneDeck } from "./cinema/StageOneDeck";
+import { CinemaLightbox } from "./cinema/CinemaLightbox";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,8 +38,14 @@ export function KayenPortal({
   const { themeId, theme, typography, setTheme, setTypography } = useKayenTheme();
   const [activeDimension, setActiveDimension] = useState<DimensionId | "all">("all");
   const [heroTilt, setHeroTilt] = useState({ x: 0, y: 0 });
+  const [cinemaIndex, setCinemaIndex] = useState<number | null>(null);
   const heroBgRef = useRef<HTMLDivElement | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
+
+  const openCinemaByKey = (key: string) => {
+    const idx = allAssets.findIndex((a) => a.key === key);
+    if (idx !== -1) setCinemaIndex(idx);
+  };
 
   const visibleUniverses = useMemo(() => {
     if (activeDimension === "all") return UNIVERSES_REGISTRY;
@@ -133,7 +143,7 @@ export function KayenPortal({
                 className="font-mono text-[10px] tracking-[0.22em] uppercase"
                 style={{ color: "var(--k-text-muted)" }}
               >
-                Omniverse // Stage 0
+                Omniverse // Stage 1
               </span>
             </div>
           </a>
@@ -142,18 +152,23 @@ export function KayenPortal({
             <a href="#theme-console" className="opacity-80 transition hover:opacity-100">
               Themes (14)
             </a>
-            <a href="#dimensions" className="opacity-80 transition hover:opacity-100">
-              Dimensions (5)
+            <a href="#cinema-core" className="opacity-80 transition hover:opacity-100">
+              GLSL Core
             </a>
             <a href="#universes" className="opacity-80 transition hover:opacity-100">
               Universes (14)
             </a>
-            <a href="#pipeline" className="opacity-80 transition hover:opacity-100">
-              Nano Banana DNA
-            </a>
+            <Link
+              href="/lab"
+              className="font-bold transition hover:opacity-100"
+              style={{ color: "var(--k-accent)" }}
+            >
+              /lab &nearr;
+            </Link>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <AudioToggle />
             <button
               type="button"
               onClick={toggleOrderChaos}
@@ -428,6 +443,16 @@ export function KayenPortal({
       </section>
 
       {/* ============================================================
+          SECTION 1.5: STAGE 1 CINEMA & GLSL SHADER CORE
+      ============================================================ */}
+      <StageOneDeck
+        heroAsset={heroAsset}
+        crestAsset={crestAsset}
+        veloceMedallion={veloceMedallion}
+        onOpenCinema={openCinemaByKey}
+      />
+
+      {/* ============================================================
           SECTION 2: THE 5 MACRO-DIMENSIONS (WITH NANO BANANA MEDALLIONS)
       ============================================================ */}
       <section id="dimensions" className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-8">
@@ -687,22 +712,30 @@ export function KayenPortal({
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {allAssets.map((asset) => (
-            <div
+          {allAssets.map((asset, idx) => (
+            <button
               key={asset.key}
-              className="overflow-hidden rounded-2xl border backdrop-blur-xl"
+              type="button"
+              onClick={() => setCinemaIndex(idx)}
+              className="group cursor-pointer overflow-hidden rounded-2xl border text-left backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[var(--k-accent)]"
               style={{
                 borderColor: "var(--k-border)",
                 backgroundColor: "var(--k-surface)",
               }}
             >
-              <BespokeImage
-                asset={asset}
-                alt={asset.key}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="aspect-[4/3] w-full bg-black"
-                showColorDna
-              />
+              <div className="relative">
+                <BespokeImage
+                  asset={asset}
+                  alt={asset.key}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="aspect-[4/3] w-full bg-black"
+                  imgClassName="transition-transform duration-700 group-hover:scale-105"
+                  showColorDna
+                />
+                <div className="pointer-events-none absolute top-3 right-3 rounded-full border border-white/20 bg-black/75 px-3 py-1 font-mono text-[9px] font-bold tracking-[0.18em] text-white uppercase opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
+                  Open Theatre &nearr;
+                </div>
+              </div>
               <div className="p-4">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="font-bold">{asset.key}</span>
@@ -721,10 +754,18 @@ export function KayenPortal({
                   <span>Luminance: {asset.colorDna.luminance}</span>
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </section>
+
+      {/* Fullscreen Darkroom Cinema Theatre Lightbox */}
+      <CinemaLightbox
+        assets={allAssets}
+        activeIndex={cinemaIndex}
+        onClose={() => setCinemaIndex(null)}
+        onChangeIndex={setCinemaIndex}
+      />
 
       {/* Footer */}
       <footer
