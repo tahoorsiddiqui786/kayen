@@ -7,6 +7,7 @@ import type { DimensionId } from "@/universes/types";
 import type { PrismPlateItem } from "@/lib/prismCatalog";
 import { SIGNATURE_SWATCHES } from "@/lib/colorMath";
 import { OmniverseCanvas } from "@/components/OmniverseCanvas";
+import { AutoMorphBadge } from "@/components/AutoMorphBadge";
 import { AudioToggle } from "@/components/cinema/AudioToggle";
 import { useKayenTheme } from "@/components/ThemeContext";
 import { kayenAudio } from "@/lib/audioEngine";
@@ -133,6 +134,7 @@ export function PrismVault({
           </div>
 
           <div className="flex items-center gap-2">
+            <AutoMorphBadge />
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("kayen:open-palette"))}

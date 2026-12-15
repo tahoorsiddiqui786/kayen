@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import type { ProcessedAsset } from "@/lib/assets";
 import { OmniverseCanvas } from "@/components/OmniverseCanvas";
+import { AutoMorphBadge } from "@/components/AutoMorphBadge";
 import { AudioToggle } from "./AudioToggle";
 import { StageOneDeck } from "./StageOneDeck";
 import { CinemaLightbox } from "./CinemaLightbox";
@@ -58,7 +59,10 @@ export function LabClient({
             </div>
           </div>
 
-          <AudioToggle />
+          <div className="flex items-center gap-2">
+            <AutoMorphBadge />
+            <AudioToggle />
+          </div>
         </div>
       </header>
 

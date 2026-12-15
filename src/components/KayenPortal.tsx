@@ -16,6 +16,7 @@ import type { ProcessedAsset } from "@/lib/assets";
 import { useKayenTheme } from "./ThemeContext";
 import { OmniverseCanvas } from "./OmniverseCanvas";
 import { BespokeImage } from "./BespokeImage";
+import { AutoMorphBadge } from "./AutoMorphBadge";
 import { AudioToggle } from "./cinema/AudioToggle";
 import { StageOneDeck } from "./cinema/StageOneDeck";
 import { CinemaLightbox } from "./cinema/CinemaLightbox";
@@ -174,6 +175,7 @@ export function KayenPortal({
           </nav>
 
           <div className="flex items-center gap-2">
+            <AutoMorphBadge />
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("kayen:open-palette"))}

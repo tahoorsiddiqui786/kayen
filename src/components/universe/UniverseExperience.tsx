@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { MacroDimension, UniverseDefinition } from "@/universes/types";
 import type { ProcessedAsset } from "@/lib/assets";
 import { TYPOGRAPHY_PRESETS } from "@/lib/themes";
 import { useKayenTheme } from "@/components/ThemeContext";
 import { OmniverseCanvas } from "@/components/OmniverseCanvas";
+import { AutoMorphBadge } from "@/components/AutoMorphBadge";
 import { AudioToggle } from "@/components/cinema/AudioToggle";
 import { DepthDiorama } from "@/components/cinema/DepthDiorama";
 import { HorizontalRunway } from "@/components/cinema/HorizontalRunway";
@@ -41,13 +42,17 @@ export function UniverseExperience({
   const [activeShader, setActiveShader] = useState<ShaderMode>(universe.defaultShader);
   const [isAltPolarity, setIsAltPolarity] = useState(false);
   const [cinemaIndex, setCinemaIndex] = useState<number | null>(null);
+  const prevSlugRef = useRef<string | null>(null);
 
-  // Morph entire KAYEN Omniverse skin & typography automatically when entering this Universe
+  // Apply Universe theme when navigating between universes, while preserving random-on-refresh!
   useEffect(() => {
-    setTheme(universe.defaultTheme, { syncTypography: false, fracture: false });
-    setTypography(universe.typography);
     setActiveShader(universe.defaultShader);
     setIsAltPolarity(false);
+    if (prevSlugRef.current !== null && prevSlugRef.current !== universe.slug) {
+      setTheme(universe.defaultTheme, { syncTypography: false, fracture: false });
+      setTypography(universe.typography);
+    }
+    prevSlugRef.current = universe.slug;
   }, [universe, setTheme, setTypography]);
 
   const togglePolarity = () => {
@@ -112,6 +117,7 @@ export function UniverseExperience({
           </div>
 
           <div className="flex items-center gap-2">
+            <AutoMorphBadge />
             <AudioToggle />
 
             {universe.altTheme && (
