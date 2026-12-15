@@ -1,11 +1,13 @@
 # KAYEN — The Million-Image Visual Omniverse (Living Roadmap)
 
-**Upgraded Scale Stack:**
-- **Frontend & Motion:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger, Flip) · Lenis · Three.js / Custom GLSL · Web Audio API
-- **Browser Native Compute:** Rust → WebAssembly (`crates/kayen-wasm` — 100k-particle physics, 4K pixel-sort glitch, client-side OKLab & poster encoder)
+**Upgraded Open-Source Scale Stack (MIT):**
+- **Frontend & Motion (`/`):** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger, Flip) · Lenis · Three.js / Custom GLSL · Web Audio API
+- **Heavy AI & API Backend (`services/api`):** Python **FastAPI** · Pydantic v2 · Creative Ethics Guardrail · Native **Rust `PyO3`** drop-in acceleration hook *(CLIP/SigLIP `pgvector` embeddings & 2D-to-3D AI Depth Maps)*
+- **Browser Native Compute:** Rust → WebAssembly (`crates/kayen-wasm` — 100k-particle physics, 4K pixel-sort glitch)
 - **Database & Vector AI:** PostgreSQL · Drizzle ORM · `pgvector` (HNSW CLIP semantic & OKLab color-DNA search) · Redis
 - **Million-Image Media Engine:** Sharp (Stage 0–1) → **Go Media Microservice (`services/media-go` + `libvips`)** + **Cloudflare R2 Zero-Egress CDN** + **DZI 100MP Deep-Zoom Tiles**
 - **Bespoke Visual Craft:** Nano Banana 3 (logos, sculpted medallions, surface textures, matched reality pairs, heavy photography)
+- **Future Optional Auth/Security:** Standalone microservice (e.g., Java Spring Security issuing RS256 JWTs) — deferred until post-open-source auth stage.
 
 ---
 
@@ -56,12 +58,13 @@
   - **Dimension I (Earth & Craft):** `LENS` · `KASHIR` · `ANTIQUITY` · `MONOLITH` · `TERRA`
   - **Dimension II (Speed & Couture):** `VELOCE` · `HAUTE`
 
-### Stage 3 — `PRISM` Vault, OKLab/pgvector AI Brain & Rust WASM *(Day 4 LIVE!)*
+### Stage 3 — `PRISM` Vault, FastAPI Heavy-AI Backend & Rust (`PyO3` / `WASM`) *(Day 4–5 LIVE!)*
 - [x] Upgraded PostgreSQL `plates` schema with `pHash` deduplication, perceptual OKLab coordinates (`oklab_l/a/b`), and composite `(created_at, id)` cursor-pagination indexes + `scripts/seed-db.mjs`
 - [x] Cursor-paginated `/api/plates` (perceptual OKLab color ranking + dimension/universe/text search) & `/api/moodboards` REST endpoints
 - [x] Launched **`/prism` Cross-Universe Color-DNA Vault** (12 signature swatches + custom hex color wheel + Portal Roulette + Masonry Grid + **"Pick 5 → 1600×2000 High-Res PNG Editorial Poster Studio"**)
-- [ ] Enable `pgvector` HNSW CLIP semantic embeddings once real PostgreSQL instance is attached
-- [ ] Build `crates/kayen-wasm` (Rust → WASM): 100k-particle photo shatter & 4K real-time pixel-sort glitch lab inside `/lab`
+- [x] Bootstrapped **Modular FastAPI Backend (`services/api`)** with OKLab engine (Rust `PyO3` drop-in hook), KAYEN Ethics Guardrail, OpenAPI docs, resilient Next.js bridge (`fastapiClient.ts`), MIT `LICENSE`, `GEMINI.md`, & `.agents/skills/kayen-omniverse/SKILL.md`
+- [ ] Enable `pgvector` HNSW CLIP semantic embeddings + Depth Anything V2 3D maps in `services/api` once PostgreSQL is attached
+- [ ] Build `crates/kayen-wasm` (Rust → WASM & PyO3): 100k-particle photo shatter & 4K real-time pixel-sort glitch lab inside `/lab`
 
 ### Stage 4 — Million-Image Scale (`services/media-go` + Cloudflare R2 + Redis)
 - [ ] Build `services/media-go` (Go + `libvips` goroutine workers): bulk ingestion, pHash deduplication, AVIF/WebP + ThumbHash + DZI 100MP Deep-Zoom Tiler

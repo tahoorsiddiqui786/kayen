@@ -87,8 +87,21 @@
 
 ---
 
-## Next Learning Targets (Day 5+)
+## Session 5 Learnings (Day 5 — FastAPI Heavy-AI Backend, Rust PyO3 Pattern & Antigravity Workspace Skills)
+
+### 17. Polyglot Clarity: Why Rust Fits Inside FastAPI (`PyO3`) While Go/Java Belong in Separate Microservices
+- **What I Learned:** Rust compiles to a zero-runtime native C-extension (`PyO3` + `Maturin`) that imports directly inside Python/FastAPI with zero GC clash — making a transparent `try: import kayen_rust_core ... except ImportError` fallback pattern super clean. Go (`cgo`) and Java (JVM) carry their own runtimes/GCs, so in production they should always live as separate HTTP/gRPC microservices (e.g., future `services/media-go` or optional `services/auth-java`) rather than embedded inside Python.
+
+### 18. Zero-Friction Open-Source Frontend ↔ Backend Bridging
+- **Resilient Bridge Pattern:** Using a short `AbortController` timeout (750ms) in `src/lib/fastapiClient.ts` lets Next.js automatically upgrade to FastAPI (enforcing server-side Ethics Charter checks & heavy AI pipelines) whenever `uvicorn` is running on `:8000`, while remaining 100% playable offline via pure `npm run dev` for any open-source contributor.
+
+### 19. Antigravity Official Workspace Customizations (`GEMINI.md` + `.agents/skills/`)
+- **Progressive Disclosure Spec:** Putting concise always-on rules in root `GEMINI.md` (Creative Ethics Charter, small-file modular rule, 60 FPS WebGL hygiene) and detailed procedural runbooks inside `.agents/skills/kayen-omniverse/SKILL.md` (with lowercase hyphenated `name` and third-person `description` frontmatter) means any future Antigravity session in this repository automatically enforces KAYEN's standards without bloating context.
+
+---
+
+## Next Learning Targets (Day 6+)
 - [ ] Consolidating multiple per-card `ShaderPlate` WebGL canvases into a single shared viewport WebGL pass (crucial for million-image DOM/GPU virtualization!).
 - [ ] Designing matched-composition Nano Banana 3 pairs (*Gotham Noir Order vs. Jester Acid Chaos* / *Ancient Ruins vs. Peak Glory*) for `SplitCurtain`.
-- [ ] Wiring real PostgreSQL + Drizzle migrations + `pgvector` HNSW visual similarity queries.
-- [ ] Compiling our first `crates/kayen-wasm` Rust → WebAssembly real-time pixel-sort & particle module inside Next.js.
+- [ ] Wiring real PostgreSQL + Drizzle migrations + `pgvector` HNSW CLIP visual similarity queries via FastAPI.
+- [ ] Compiling our first `crates/kayen-wasm` / `kayen_rust_core` Rust module for both Browser WASM and FastAPI PyO3!

@@ -25,6 +25,12 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Python / FastAPI backend
+services/api/.venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+
 # OS
 .DS_Store
 Thumbs.db

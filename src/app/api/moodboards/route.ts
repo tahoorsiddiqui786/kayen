@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { desc } from "drizzle-orm";
 import { db, moodboards } from "@/db";
+import { fetchFastApi } from "@/lib/fastapiClient";
 
 export async function GET() {
+  const fastApiRes = await fetchFastApi<{ storage: string; moodboards: unknown[] }>("/api/v1/moodboards");
+  if (fastApiRes) {
+    return NextResponse.json(fastApiRes);
+  }
+
   if (!process.env.DATABASE_URL) {
     return NextResponse.json({
       storage: "local-preview",
@@ -58,6 +64,24 @@ export async function POST(request: NextRequest) {
   const accentColors = Array.isArray(body.accentColors)
     ? body.accentColors.slice(0, 10)
     : [];
+
+  // Prefer FastAPI backend when online (enforces KAYEN Ethics Charter & AI hooks)
+  const fastApiCreated = await fetchFastApi<{ storage: string; moodboard: unknown }>(
+    "/api/v1/moodboards",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title,
+        description: body.description?.slice(0, 400) ?? null,
+        themeId: body.themeId ?? "obsidian-cinema",
+        accentColors,
+      }),
+    }
+  );
+  if (fastApiCreated) {
+    return NextResponse.json(fastApiCreated, { status: 201 });
+  }
 
   if (process.env.DATABASE_URL) {
     try {

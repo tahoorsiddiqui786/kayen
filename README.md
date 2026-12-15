@@ -58,13 +58,14 @@ Instead of generic flat UI icons or static galleries, **KAYEN** crafts bespoke s
 
 ---
 
-## Tech Stack (Engineered for 1,000,000+ Heavy Images at 60 FPS)
+## Tech Stack (Open-Source · Engineered for 1,000,000+ Heavy Images at 60 FPS)
 
-- **Core Web & Motion:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger, Flip) · Lenis Smooth Scroll
-- **3D, Shaders & Sound:** Three.js · Custom GLSL Fragment Shaders · Web Audio API
-- **Database & Vector AI:** PostgreSQL · Drizzle ORM · `pgvector` HNSW *(Stage 3 semantic & OKLab color search)* · Redis *(Stage 4)*
-- **Browser Native Compute *(Stage 3)*:** Rust → WebAssembly (`crates/kayen-wasm`) for 100k-particle shatter & 4K pixel-sort glitching
+- **Frontend (`/`):** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger, Flip) · Lenis Smooth Scroll · Three.js · Custom GLSL Shaders · Web Audio API
+- **Heavy AI & API Backend (`services/api`):** Python **FastAPI** · Pydantic v2 · OKLab Color-DNA + **Ethics Charter Guardrail** · Native **Rust `PyO3`** drop-in acceleration hook *(CLIP/SigLIP `pgvector` embeddings & 2D-to-3D AI Depth Maps ready)*
+- **Browser Native Compute *(Stage 3b)*:** Rust → WebAssembly (`crates/kayen-wasm`) for 100k-particle shatter & 4K pixel-sort glitching
+- **Database & Cache:** PostgreSQL · Drizzle ORM · `pgvector` HNSW *(Stage 3b)* · Redis *(Stage 4)*
 - **Mass Media Scale *(Stage 4)*:** Sharp *(Stage 0–1)* → Go Media Ingestion Service (`services/media-go` + `libvips` + DZI Deep-Zoom Tiler + pHash dedup) + Cloudflare R2 Zero-Egress CDN
+- **License:** Open-Source **MIT** ([LICENSE](./LICENSE))
 
 ---
 
@@ -80,16 +81,24 @@ cp .env.example .env.local
 # 3. Process any raw Nano Banana masters placed in raw-masters/
 npm run assets:process
 
-# 4. Run development server
+# 4. Run Next.js Frontend (works standalone with graceful FastAPI fallback!)
 npm run dev
+
+# 5. (Optional / Heavy AI) Run Modular FastAPI Backend on :8000
+cd services/api
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
 Open:
-- **`http://localhost:3000`** — KAYEN Omniverse Portal, 14-Theme & 8-Typography Console, Stage 1 GLSL Core & Vault
+- **`http://localhost:3000`** — KAYEN Omniverse Portal (auto-morphs random theme on refresh & every 5m!)
 - **`http://localhost:3000/prism`** — PRISM Cross-Universe OKLab Color-DNA Vault & 1600×2000 Moodboard Poster Studio
 - **`http://localhost:3000/universe/gotham-anarchy`** *(and 13 other `/universe/[slug]` worlds!)* — Deep SSG Universe Experiences
 - **`http://localhost:3000/lab`** — Dedicated Infinite Visual Laboratory
-- **`http://localhost:3000/api/health`** · **`/api/plates`** · **`/api/moodboards`** — Runtime, Cursor-Paginated Search & Persistence APIs
+- **`http://127.0.0.1:8000/docs`** — Interactive FastAPI Swagger / OpenAPI Docs
+- **`http://localhost:3000/api/health`** · **`/api/plates`** · **`/api/moodboards`** — Runtime, FastAPI Bridge & Persistence APIs
 
 ### Database Commands (Drizzle ORM + PostgreSQL)
 
@@ -109,8 +118,12 @@ KAYEN follows a strict, non-negotiable creative standard across all generated ar
 
 ---
 
-## Project Documents
+## Project Documents & AI Agent Customizations
 
 - **[ROADMAP.md](./ROADMAP.md)** — Full million-image-scale modular architecture & stages
 - **[PROGRESS.md](./PROGRESS.md)** — Exact daily commit log & next-session resume checkpoint
 - **[GEMINI_LEARNED.md](./GEMINI_LEARNED.md)** — Living AI engineering journal & technical lessons learned
+- **[GEMINI.md](./GEMINI.md)** — Always-on repository coding, ethics & modular architecture rules
+- **[.agents/skills/kayen-omniverse/SKILL.md](./.agents/skills/kayen-omniverse/SKILL.md)** — Official Antigravity workspace skill & developer runbook
+- **[services/api/README.md](./services/api/README.md)** — FastAPI Heavy-AI backend documentation
+- **[LICENSE](./LICENSE)** — MIT Open-Source License
