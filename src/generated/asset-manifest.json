@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T17:44:50.828Z",
-  "count": 3,
+  "generatedAt": "2026-12-17T10:23:47.765Z",
+  "count": 6,
   "assets": {
     "brand/kayen-crest": {
       "key": "brand/kayen-crest",
@@ -51,6 +51,104 @@
         ]
       }
     },
+    "brand/medallion-cinema": {
+      "key": "brand/medallion-cinema",
+      "src": "/assets/brand/medallion-cinema.webp",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": 1,
+      "blurDataUrl": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoUABQAPt1cqE0opSQiKA1REBuJYwAALkhMbfslua47vUBkAAD+9XU58mmuyvt1tn4zlMVtYyaBMxl18i+qaNckBuiPRuS4BCTXeVtQ2/Ug2JOBm7PA0Sv54FGw4Xc/zy+uoTRwYsDcIN4MsO55Fw4D+6iRmqEAAAA=",
+      "colorDna": {
+        "dominant": "#070807",
+        "palette": [
+          "#070807",
+          "#3B3E41",
+          "#5D5D5E",
+          "#7B403E",
+          "#777F81"
+        ],
+        "luminance": "dark"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-cinema-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-cinema-960w.webp"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-cinema-1024w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-cinema-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-cinema-960w.avif"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-cinema-1024w.avif"
+          }
+        ]
+      }
+    },
+    "brand/medallion-earth": {
+      "key": "brand/medallion-earth",
+      "src": "/assets/brand/medallion-earth.webp",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": 1,
+      "blurDataUrl": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwBACdASoUABQAPt1eqE2opSQiKA1REBuJYgDG9BEd9xkRegDaDq+f9nQ74HgAAP71dTnyaRkGMe5dYOd9GLWjMegizQ1BInLLtiR1656TNJ57lAZjqV4ZUE8Hzu8xDPD7jRwYeLv72zx0DyvTiAAA",
+      "colorDna": {
+        "dominant": "#050507",
+        "palette": [
+          "#050507",
+          "#613D26",
+          "#845737",
+          "#39291C",
+          "#195B3E"
+        ],
+        "luminance": "dark"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-earth-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-earth-960w.webp"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-earth-1024w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-earth-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-earth-960w.avif"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-earth-1024w.avif"
+          }
+        ]
+      }
+    },
     "brand/medallion-veloce": {
       "key": "brand/medallion-veloce",
       "src": "/assets/brand/medallion-veloce.webp",
@@ -96,6 +194,55 @@
           {
             "width": 1024,
             "src": "/assets/brand/medallion-veloce-1024w.avif"
+          }
+        ]
+      }
+    },
+    "brand/medallion-whatif": {
+      "key": "brand/medallion-whatif",
+      "src": "/assets/brand/medallion-whatif.webp",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": 1,
+      "blurDataUrl": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwBACdASoUABQAPt1kqlEopSOiqAgBEBuJaQDQzdwLgYMyzFzR5fB+wmx23/ZHAcAA/vV7cY/xO3Tf720YTUV/4nz8rav4ktkDDFYV7cvlQL71iAPpFtmchEO8BzRoFNhoRwXcAWtTdN7oWJWcDL2agvRIrgrl4bgdygbhrXbwGBOEOCjR00fyfPZEamXEUGdQAA==",
+      "colorDna": {
+        "dominant": "#08080A",
+        "palette": [
+          "#08080A",
+          "#818080",
+          "#9C9D9D",
+          "#606060",
+          "#414140"
+        ],
+        "luminance": "dark"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-whatif-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-whatif-960w.webp"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-whatif-1024w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-whatif-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-whatif-960w.avif"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-whatif-1024w.avif"
           }
         ]
       }

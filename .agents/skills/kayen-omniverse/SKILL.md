@@ -22,7 +22,7 @@ description: >-
 
 ## 3. Nano Banana 3 Bespoke Asset Workflow
 1. Always verify prompts respect the **Creative Ethics Charter** (zero religious disrespect, zero nudity/obscenity).
-2. Pace generation to **3–6 focused masters per session** to avoid HTTP 429 quota cooldowns.
+2. Pace generation **sequentially (1 image at a time), up to 3 high-impact masters per 5-hour session** to avoid 2-second burst limits and HTTP 429 cooldowns.
 3. Copy raw generated images into git-ignored `raw-masters/<folder>/<name>.jpg`.
 4. Run the Sharp optimization & Color-DNA pipeline:
    ```powershell

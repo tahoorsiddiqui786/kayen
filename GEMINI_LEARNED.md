@@ -100,8 +100,20 @@
 
 ---
 
-## Next Learning Targets (Day 6+)
+## Session 6 Learnings (Day 6 — Nano Banana 3 Quota Pacing, Dynamic Medallion Wiring & 40k GPU Particles)
+
+### 20. Nano Banana 3 Exact Quota Rhythm (Sequential > Parallel!)
+- **What Happened:** Launching 2 parallel `image-generator` subagents triggered a transient 2-second burst `429`, while calling 1 image sequentially succeeded cleanly until hitting the 5-hour rolling window cap right after the **3rd generated master** (`medallion-earth`, `medallion-whatif`, `medallion-cinema`).
+- **Operational Rule Updated:** Always generate Nano Banana 3 masters **sequentially (1 at a time), capped at 3 high-impact masters per 5-hour session** — zero wasted retries, predictable daily drops.
+
+### 21. GPU ~38,000-Particle Photo Disintegration (`ParticleShatter.tsx`)
+- **Offscreen Canvas → GPU Vertex Attributes:** Sampling an image on a 220-column offscreen Canvas2D, culling near-black studio void pixels (`r + g + b < 0.065`), and packing `position`, `aColor`, and `aRandom` into `Float32BufferAttribute`s lets Three.js `THREE.Points` animate ~30k–40k crisp 3D color photons at silky 60 FPS with a single draw call and zero per-frame CPU loop!
+- **Dynamic Asset Map Architecture:** Replacing per-prop asset arguments (`veloceMedallion`) with `getAssetMap()` (`Record<string, ProcessedAsset>`) driven by `dim.medallionKey` means dropping `medallion-exoverse.jpg` into `raw-masters/brand/` on Day 7 and running `npm run assets:process` will automatically light up Dimension IV across Portal, Universes, `/prism`, and `/lab` with **zero component code changes**!
+
+---
+
+## Next Learning Targets (Day 7+)
+- [ ] Wiring matched multi-plate Universe hero & Split-Curtain pairs (`heroPlateKey` / `altPlateKey`) for `GOTHAM & ANARCHY`.
 - [ ] Consolidating multiple per-card `ShaderPlate` WebGL canvases into a single shared viewport WebGL pass (crucial for million-image DOM/GPU virtualization!).
-- [ ] Designing matched-composition Nano Banana 3 pairs (*Gotham Noir Order vs. Jester Acid Chaos* / *Ancient Ruins vs. Peak Glory*) for `SplitCurtain`.
 - [ ] Wiring real PostgreSQL + Drizzle migrations + `pgvector` HNSW CLIP visual similarity queries via FastAPI.
 - [ ] Compiling our first `crates/kayen-wasm` / `kayen_rust_core` Rust module for both Browser WASM and FastAPI PyO3!

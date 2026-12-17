@@ -25,18 +25,14 @@ const PORTAL_NAV: HeaderNavItem[] = [
 ];
 
 interface KayenPortalProps {
-  crestAsset: ProcessedAsset | null;
-  heroAsset: ProcessedAsset | null;
-  veloceMedallion: ProcessedAsset | null;
+  assetMap: Record<string, ProcessedAsset>;
   allAssets: ProcessedAsset[];
 }
 
-export function KayenPortal({
-  crestAsset,
-  heroAsset,
-  veloceMedallion,
-  allAssets,
-}: KayenPortalProps) {
+export function KayenPortal({ assetMap, allAssets }: KayenPortalProps) {
+  const crestAsset = assetMap["brand/kayen-crest"] ?? null;
+  const heroAsset = assetMap["brand/portal-hero"] ?? null;
+  const veloceMedallion = assetMap["brand/medallion-veloce"] ?? null;
   const { themeId, setTheme } = useKayenTheme();
   const [activeDimension, setActiveDimension] = useState<DimensionId | "all">("all");
   const [cinemaIndex, setCinemaIndex] = useState<number | null>(null);
@@ -95,8 +91,7 @@ export function KayenPortal({
       <DimensionGrid
         activeDimension={activeDimension}
         onSelectDimension={setActiveDimension}
-        crestAsset={crestAsset}
-        veloceMedallion={veloceMedallion}
+        assetMap={assetMap}
       />
       <UniverseGrid activeDimension={activeDimension} />
       <AssetVaultSection assets={allAssets} onOpenIndex={setCinemaIndex} />

@@ -9,17 +9,16 @@ import { useKayenTheme } from "@/components/ThemeContext";
 interface DimensionGridProps {
   activeDimension: DimensionId | "all";
   onSelectDimension: (dim: DimensionId | "all") => void;
-  crestAsset: ProcessedAsset | null;
-  veloceMedallion: ProcessedAsset | null;
+  assetMap: Record<string, ProcessedAsset>;
 }
 
 export function DimensionGrid({
   activeDimension,
   onSelectDimension,
-  crestAsset,
-  veloceMedallion,
+  assetMap,
 }: DimensionGridProps) {
   const { setTheme } = useKayenTheme();
+  const crestAsset = assetMap["brand/kayen-crest"] ?? null;
 
   return (
     <section id="dimensions" className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-8">
@@ -49,7 +48,7 @@ export function DimensionGrid({
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
         {MACRO_DIMENSIONS.map((dim) => {
           const isSelected = activeDimension === dim.id;
-          const hasMedallion = dim.id === "speed-couture" && veloceMedallion;
+          const medallion = assetMap[dim.medallionKey] ?? null;
 
           return (
             <button
@@ -72,10 +71,10 @@ export function DimensionGrid({
                     className="relative h-16 w-16 overflow-hidden rounded-full border bg-black"
                     style={{ borderColor: `${dim.accentHex}66`, boxShadow: `0 0 28px ${dim.accentHex}30` }}
                   >
-                    {hasMedallion ? (
+                    {medallion ? (
                       <img
-                        src={veloceMedallion.src}
-                        alt={`${dim.name} Sculpted Medallion`}
+                        src={medallion.src}
+                        alt={`${dim.name} Sculpted Nano Banana Medallion`}
                         className="h-full w-full scale-110 object-cover transition-transform duration-700 group-hover:scale-125 group-hover:rotate-12"
                       />
                     ) : crestAsset ? (
@@ -105,7 +104,7 @@ export function DimensionGrid({
                 style={{ borderColor: "var(--k-border)" }}
               >
                 <span style={{ color: dim.accentHex }}>
-                  {hasMedallion ? "NB3 Medallion Live" : "NB3 Medallion Queued"}
+                  {medallion ? "NB3 Medallion Live" : "NB3 Medallion Queued"}
                 </span>
                 <span className="opacity-60 transition-transform group-hover:translate-x-1">&rarr;</span>
               </div>

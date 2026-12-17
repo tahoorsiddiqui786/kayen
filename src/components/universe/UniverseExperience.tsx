@@ -22,7 +22,7 @@ interface UniverseExperienceProps {
   nextUniverse: UniverseDefinition;
   heroAsset: ProcessedAsset | null;
   crestAsset: ProcessedAsset | null;
-  veloceMedallion: ProcessedAsset | null;
+  dimensionMedallion: ProcessedAsset | null;
   allAssets: ProcessedAsset[];
 }
 
@@ -33,7 +33,7 @@ export function UniverseExperience({
   nextUniverse,
   heroAsset,
   crestAsset,
-  veloceMedallion,
+  dimensionMedallion,
   allAssets,
 }: UniverseExperienceProps) {
   const { themeId, theme, typography, setTheme, setTypography } = useKayenTheme();
@@ -63,7 +63,7 @@ export function UniverseExperience({
   };
 
   const activeTypoClass = TYPOGRAPHY_PRESETS[typography].className;
-  const focalEmblem = universe.dimensionId === "speed-couture" && veloceMedallion ? veloceMedallion : crestAsset;
+  const focalEmblem = dimensionMedallion ?? crestAsset;
   const plateSrc = heroAsset?.src ?? focalEmblem?.src ?? "";
   const loupeSrc = focalEmblem?.src ?? plateSrc;
 

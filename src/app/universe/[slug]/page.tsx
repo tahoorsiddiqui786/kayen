@@ -42,7 +42,7 @@ export default async function UniversePage({ params }: PageProps) {
 
   const heroAsset = getAsset("brand/portal-hero");
   const crestAsset = getAsset("brand/kayen-crest");
-  const veloceMedallion = getAsset("brand/medallion-veloce");
+  const dimensionMedallion = getAsset(dimension.medallionKey);
   const allAssets = getAllAssets();
 
   return (
@@ -53,7 +53,7 @@ export default async function UniversePage({ params }: PageProps) {
       nextUniverse={nextUniverse}
       heroAsset={heroAsset}
       crestAsset={crestAsset}
-      veloceMedallion={veloceMedallion}
+      dimensionMedallion={dimensionMedallion}
       allAssets={allAssets}
     />
   );

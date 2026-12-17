@@ -1,18 +1,9 @@
-import { getAllAssets, getAsset } from "@/lib/assets";
+import { getAllAssets, getAssetMap } from "@/lib/assets";
 import { KayenPortal } from "@/components/KayenPortal";
 
 export default function HomePage() {
-  const crestAsset = getAsset("brand/kayen-crest");
-  const heroAsset = getAsset("brand/portal-hero");
-  const veloceMedallion = getAsset("brand/medallion-veloce");
+  const assetMap = getAssetMap();
   const allAssets = getAllAssets();
 
-  return (
-    <KayenPortal
-      crestAsset={crestAsset}
-      heroAsset={heroAsset}
-      veloceMedallion={veloceMedallion}
-      allAssets={allAssets}
-    />
-  );
+  return <KayenPortal assetMap={assetMap} allAssets={allAssets} />;
 }

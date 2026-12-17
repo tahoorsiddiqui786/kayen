@@ -35,6 +35,10 @@ export function getAsset(key: string): ProcessedAsset | null {
   return manifest.assets?.[key] ?? null;
 }
 
+export function getAssetMap(): Record<string, ProcessedAsset> {
+  return manifest.assets ?? {};
+}
+
 export function getAllAssets(): ProcessedAsset[] {
   return Object.values(manifest.assets ?? {});
 }
