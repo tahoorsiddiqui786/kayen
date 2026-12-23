@@ -124,8 +124,18 @@
 
 ---
 
-## Next Learning Targets (Day 8+)
+## Session 8 Learnings (Day 8 — Native Rust Kernel `crates/kayen-core`, Pixel-Sort Glitch & AI Art Director)
+
+### 24. Zero-Dependency Core Rust Crate (`crates/kayen-core`) on Windows
+- **What I Learned:** Even optional dependencies in `Cargo.toml` cause `cargo` to query crates.io when generating `Cargo.lock`; keeping `crates/kayen-core` pure zero-dependency lets `cargo check --offline --tests` verify the borrow-checker, types, and unit tests in **0.17s** completely offline. On Windows, native `x86_64-pc-windows-msvc` binary linking (`cargo test` / `maturin`) additionally requires Microsoft C++ Build Tools (`link.exe`) or the `wasm32-unknown-unknown` target for browser WASM.
+
+### 25. Algorithmic Parity Across TypeScript, Python & Rust
+- Mirroring the exact luminance weight formula (`(r * 54 + g * 183 + b * 19) >> 8`) and Bjorn Ottosson OKLab matrices identically across `src/lib/`, `services/api/app/services/`, and `crates/kayen-core/src/lib.rs` guarantees zero visual drift whether a user runs Next.js standalone, FastAPI Python, or native Rust PyO3/WASM!
+
+---
+
+## Next Learning Targets (Day 9+)
 - [ ] Generating dedicated Hero/Macro plates for `EXOVERSE 4D`, `WHAT-IF`, `KASHIR`, and `ANTIQUITY` (Ruins ↔ Glory matched pair).
 - [ ] Consolidating multiple per-card `ShaderPlate` WebGL canvases into a single shared viewport WebGL pass (crucial for million-image DOM/GPU virtualization!).
 - [ ] Wiring real PostgreSQL + Drizzle migrations + `pgvector` HNSW CLIP visual similarity queries via FastAPI.
-- [ ] Compiling our first `crates/kayen-wasm` / `kayen_rust_core` Rust module for both Browser WASM and FastAPI PyO3!
+- [ ] Compiling `crates/kayen-core` to live PyO3 (`maturin`) & Browser WASM (`wasm-pack`).

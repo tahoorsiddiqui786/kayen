@@ -31,6 +31,9 @@ services/api/.venv/
 **/*.py[cod]
 .pytest_cache/
 
+# Rust build artifacts
+crates/**/target/
+
 # OS
 .DS_Store
 Thumbs.db

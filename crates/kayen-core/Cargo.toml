@@ -1,0 +1,15 @@
+[package]
+name = "kayen_rust_core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency native Rust compute kernel for KAYEN Omniverse (OKLab Color-DNA & luminance pixel-sorting, PyO3/WASM ready)."
+
+[lib]
+name = "kayen_rust_core"
+crate-type = ["cdylib", "rlib"]
+
+# Optional PyO3 / WASM bindings:
+# When building native Python wheel via `maturin develop --release`, uncomment:
+# [dependencies]
+# pyo3 = { version = "0.23", features = ["extension-module"] }

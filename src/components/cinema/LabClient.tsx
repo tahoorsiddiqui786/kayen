@@ -9,6 +9,8 @@ import { CinemaLightbox } from "./CinemaLightbox";
 import { ParticleShatter, type ParticleSpecimen } from "./ParticleShatter";
 import { FastApiAiConsole } from "./FastApiAiConsole";
 import { SystemTelemetryBar } from "./SystemTelemetryBar";
+import { PixelSortLab } from "./PixelSortLab";
+import { ArtDirectorPanel } from "./ArtDirectorPanel";
 
 interface LabClientProps {
   assetMap: Record<string, ProcessedAsset>;
@@ -75,6 +77,8 @@ export function LabClient({ assetMap, allAssets }: LabClientProps) {
 
       <SystemTelemetryBar />
       <ParticleShatter specimens={particleSpecimens} />
+      <PixelSortLab specimens={particleSpecimens} />
+      <ArtDirectorPanel assets={allAssets} />
       <FastApiAiConsole />
 
       <StageOneDeck

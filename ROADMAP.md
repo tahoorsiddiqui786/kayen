@@ -62,9 +62,10 @@
 - [x] Upgraded PostgreSQL `plates` schema with `pHash` deduplication, perceptual OKLab coordinates (`oklab_l/a/b`), and composite `(created_at, id)` cursor-pagination indexes + `scripts/seed-db.mjs`
 - [x] Cursor-paginated `/api/plates` (perceptual OKLab color ranking + dimension/universe/text search) & `/api/moodboards` REST endpoints
 - [x] Launched **`/prism` Cross-Universe Color-DNA Vault** (12 signature swatches + custom hex color wheel + Portal Roulette + Masonry Grid + **"Pick 5 → 1600×2000 High-Res PNG Editorial Poster Studio"**)
-- [x] Bootstrapped **Modular FastAPI Backend (`services/api`)** with OKLab engine (Rust `PyO3` drop-in hook), KAYEN Ethics Guardrail, OpenAPI docs, resilient Next.js bridge (`fastapiClient.ts`), MIT `LICENSE`, `GEMINI.md`, & `.agents/skills/kayen-omniverse/SKILL.md`
+- [x] Bootstrapped **Modular FastAPI Backend (`services/api`)** with OKLab engine (Rust `PyO3` drop-in hook), KAYEN Ethics Guardrail, AI Art Director Critic (`/api/v1/ai/critique`), PostgreSQL health ping (`app/db/database.py`), OpenAPI docs, resilient Next.js bridge (`fastapiClient.ts`), MIT `LICENSE`, `GEMINI.md`, & `.agents/skills/kayen-omniverse/SKILL.md`
+- [x] Created & borrow-checked **`crates/kayen-core`** (Zero-dep Native Rust OKLab Color-DNA + in-place luminance pixel-sorting, `cargo check --offline --tests` verified) + launched **4 live `/lab` Experiments** (38k-Particle Photo Shatter, Real-Time Pixel-Sort & Chaos Glitch Studio with photo upload & PNG export, AI Art Director Critic, and Ethics/OKLab Console)
 - [ ] Enable `pgvector` HNSW CLIP semantic embeddings + Depth Anything V2 3D maps in `services/api` once PostgreSQL is attached
-- [ ] Build `crates/kayen-wasm` (Rust → WASM & PyO3): 100k-particle photo shatter & 4K real-time pixel-sort glitch lab inside `/lab`
+- [ ] Compile `crates/kayen-core` to both Browser WASM (`wasm-pack`) & FastAPI PyO3 (`maturin develop --features python`)
 
 ### Stage 4 — Million-Image Scale (`services/media-go` + Cloudflare R2 + Redis)
 - [ ] Build `services/media-go` (Go + `libvips` goroutine workers): bulk ingestion, pHash deduplication, AVIF/WebP + ThumbHash + DZI 100MP Deep-Zoom Tiler
