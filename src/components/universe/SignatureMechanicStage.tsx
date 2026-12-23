@@ -10,6 +10,7 @@ import { kayenAudio } from "@/lib/audioEngine";
 interface SignatureMechanicStageProps {
   universe: UniverseDefinition;
   plateSrc: string;
+  altPlateSrc?: string;
   loupeSrc: string;
   activeShader: ShaderMode;
   onSelectShader: (mode: ShaderMode) => void;
@@ -19,6 +20,7 @@ interface SignatureMechanicStageProps {
 export function SignatureMechanicStage({
   universe,
   plateSrc,
+  altPlateSrc,
   loupeSrc,
   activeShader,
   onSelectShader,
@@ -58,9 +60,11 @@ export function SignatureMechanicStage({
         {universe.mechanicKind === "split-curtain" && plateSrc && (
           <SplitCurtain
             leftSrc={plateSrc}
+            rightSrc={altPlateSrc}
             alt={universe.name}
             leftLabel={universe.mechanicConfig.leftLabel ?? "REALITY A"}
             rightLabel={universe.mechanicConfig.rightLabel ?? "REALITY B"}
+            leftFilter={altPlateSrc ? "none" : undefined}
             className="aspect-[16/9] max-h-[560px] w-full"
           />
         )}

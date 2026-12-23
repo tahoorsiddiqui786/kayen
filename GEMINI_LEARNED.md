@@ -112,8 +112,20 @@
 
 ---
 
-## Next Learning Targets (Day 7+)
-- [ ] Wiring matched multi-plate Universe hero & Split-Curtain pairs (`heroPlateKey` / `altPlateKey`) for `GOTHAM & ANARCHY`.
+## Session 7 Learnings (Day 7 — Pixel-Aligned Nano Banana Image-to-Image Reality Pairs & 5/5 Medallions)
+
+### 22. Creating True Pixel-Aligned Split-Curtain Pairs via Nano Banana 3 Reference Editing
+- **What Worked Insanely Well:** Generating `knight-order.jpg` first as a clean symmetrical architectural establishing plate, and then passing its exact saved file path into a sequential `image-generator` edit call for `jester-chaos.jpg` (instructing exact camera angle, gargoyle spire, puddle ledge, and skyline lock while transforming lighting, volumetric street fog, and searchlight spectrum) produced a **pixel-aligned Order ↔ Chaos pair**.
+- **UX Impact:** Passing both `leftSrc` and `rightSrc` into `<SplitCurtain />` with `leftFilter="none"` completely removes fake CSS hue-rotate grading and makes dragging the reality curtain feel like tearing a literal portal between two universes!
+- **Repeatable Pattern:** Reuse this exact 2-step sequential generation + reference-edit recipe for `ANTIQUITY` (*Ruins ↔ Peak Glory*), `COSMOS` (*Visible ↔ Infrared*), and `MONOLITH` (*Day ↔ Night*)!
+
+### 23. Zero-429 3-Master Sequential Pace Confirmed
+- Running strictly **1 `image-generator` subagent at a time** across 3 high-impact masters (`medallion-exoverse` → `knight-order` → `jester-chaos`) succeeded **3 for 3 with zero HTTP 429 burst errors** — confirming our Day 6 pacing rule!
+
+---
+
+## Next Learning Targets (Day 8+)
+- [ ] Generating dedicated Hero/Macro plates for `EXOVERSE 4D`, `WHAT-IF`, `KASHIR`, and `ANTIQUITY` (Ruins ↔ Glory matched pair).
 - [ ] Consolidating multiple per-card `ShaderPlate` WebGL canvases into a single shared viewport WebGL pass (crucial for million-image DOM/GPU virtualization!).
 - [ ] Wiring real PostgreSQL + Drizzle migrations + `pgvector` HNSW CLIP visual similarity queries via FastAPI.
 - [ ] Compiling our first `crates/kayen-wasm` / `kayen_rust_core` Rust module for both Browser WASM and FastAPI PyO3!

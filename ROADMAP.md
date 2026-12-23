@@ -42,11 +42,11 @@
 - [x] Automated Sharp AVIF/WebP + BlurDataURL + 5-Color DNA Pipeline (`npm run assets:process`)
 - [x] 14 Visual Themes + 8 Kinetic Typography Engines + Reactive Three.js WebGL Portal
 
-### Stage 1 — Cinema Motion, GLSL Shaders & Spatial Audio *(Day 2 — LIVE!)*
-- [ ] Remaining 4 Nano Banana 3 Dimension Sculpted Medallions (`earth`, `cinema`, `exoverse`, `whatif`) *(queued post-quota reset)*
+### Stage 1 — Cinema Motion, GLSL Shaders & Spatial Audio *(COMPLETED!)*
+- [x] **ALL 5/5 Nano Banana 3 Dimension Sculpted Medallions LIVE** (`earth`, `veloce`, `cinema`, `exoverse`, `whatif`) + dynamic `getAssetMap()` wiring
 - [x] Fullscreen Darkroom Cinema Theatre Lightbox (`CinemaLightbox`: live 6-mode GLSL shaders, click-to-copy Color-DNA, keyboard controls `Esc`/`←`/`→`/`L`/`Z`)
-- [x] Custom Three.js GLSL Shaders (`ShaderPlate`: Liquid Hover Ripple, Anamorphic Teal-Orange, CineStill 800T Halation, Kodak Aerochrome IR, Voronoi Chaos Glass Fracture, Spider-Verse Comic Halftone)
-- [x] Interactive Comparison & Zoom Kit (`SplitCurtain` Reality Slider, `OpticalLoupe` 3.2× Micro-Inspection) + Dedicated `/lab` Sandbox Route
+- [x] Custom Three.js GLSL Shaders (`ShaderPlate`: Liquid Hover Ripple, Anamorphic Teal-Orange, CineStill 800T Halation, Kodak Aerochrome IR, Voronoi Chaos Glass Fracture, Spider-Verse Comic Halftone) + 38k-Particle GPU `ParticleShatter`
+- [x] Interactive Comparison & Zoom Kit (`SplitCurtain` with true pixel-aligned Reality Pairs, `OpticalLoupe` 3.2× Micro-Inspection) + `/lab` Sandbox + `SystemTelemetryBar`
 - [x] Zero-Bloat Web Audio API Reactive Ambient Soundscape Controller (`AudioToggle` synced to all 14 themes)
 
 ### Stage 2 — Endless Deep Universe Drops (5 Macro-Dimensions, 14+ Universes) *(Day 3 Engine LIVE!)*

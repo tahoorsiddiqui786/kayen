@@ -8,6 +8,7 @@ import { StageOneDeck } from "./StageOneDeck";
 import { CinemaLightbox } from "./CinemaLightbox";
 import { ParticleShatter, type ParticleSpecimen } from "./ParticleShatter";
 import { FastApiAiConsole } from "./FastApiAiConsole";
+import { SystemTelemetryBar } from "./SystemTelemetryBar";
 
 interface LabClientProps {
   assetMap: Record<string, ProcessedAsset>;
@@ -17,11 +18,13 @@ interface LabClientProps {
 const SPECIMEN_LABELS: Record<string, string> = {
   "brand/kayen-crest": "K-Crest",
   "brand/portal-hero": "Portal",
-  "brand/medallion-cinema": "Gotham/Chaos",
+  "brand/medallion-cinema": "Gotham Seal",
   "brand/medallion-earth": "Kashir Silk",
   "brand/medallion-veloce": "Carbon Veloce",
   "brand/medallion-whatif": "Mercury What-If",
   "brand/medallion-exoverse": "Exoverse 4D",
+  "universes/gotham-anarchy/knight-order": "Gotham Noir",
+  "universes/gotham-anarchy/jester-chaos": "Acid Chaos",
 };
 
 export function LabClient({ assetMap, allAssets }: LabClientProps) {
@@ -30,6 +33,8 @@ export function LabClient({ assetMap, allAssets }: LabClientProps) {
   const heroAsset = assetMap["brand/portal-hero"] ?? null;
   const crestAsset = assetMap["brand/kayen-crest"] ?? null;
   const veloceMedallion = assetMap["brand/medallion-veloce"] ?? null;
+  const gothamOrderAsset = assetMap["universes/gotham-anarchy/knight-order"] ?? null;
+  const gothamChaosAsset = assetMap["universes/gotham-anarchy/jester-chaos"] ?? null;
 
   const particleSpecimens = useMemo<ParticleSpecimen[]>(
     () =>
@@ -56,18 +61,19 @@ export function LabClient({ assetMap, allAssets }: LabClientProps) {
           className="mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[10px] tracking-[0.24em] uppercase"
           style={{ borderColor: "var(--k-border)", color: "var(--k-accent)" }}
         >
-          <span>GPU Particle Shatter Live</span>
+          <span>5/5 Dimension Medallions Live</span>
           <span>&bull;</span>
-          <span>FastAPI Ethics &amp; OKLab Workbench</span>
+          <span>Matched Reality Plates Active</span>
         </div>
         <h1 className="font-[var(--font-display)] text-4xl font-extrabold tracking-tight sm:text-6xl">
           The Infinite Visual Laboratory
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--k-text-muted)" }}>
-          Dedicated playground for WebGL particle photo disintegration, 6-mode GLSL color science, 100MP optical inspection, and FastAPI AI pipelines.
+          Dedicated playground for WebGL 38k-particle photo disintegration, 6-mode GLSL color science, 100MP optical inspection, and FastAPI AI pipelines.
         </p>
       </div>
 
+      <SystemTelemetryBar />
       <ParticleShatter specimens={particleSpecimens} />
       <FastApiAiConsole />
 
@@ -75,6 +81,8 @@ export function LabClient({ assetMap, allAssets }: LabClientProps) {
         heroAsset={heroAsset}
         crestAsset={crestAsset}
         veloceMedallion={veloceMedallion}
+        gothamOrderAsset={gothamOrderAsset}
+        gothamChaosAsset={gothamChaosAsset}
         onOpenCinema={openByKey}
       />
 

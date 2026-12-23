@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T10:23:47.765Z",
-  "count": 6,
+  "generatedAt": "2026-12-23T17:59:01.217Z",
+  "count": 9,
   "assets": {
     "brand/kayen-crest": {
       "key": "brand/kayen-crest",
@@ -149,6 +149,55 @@
         ]
       }
     },
+    "brand/medallion-exoverse": {
+      "key": "brand/medallion-exoverse",
+      "src": "/assets/brand/medallion-exoverse.webp",
+      "width": 1024,
+      "height": 1024,
+      "aspectRatio": 1,
+      "blurDataUrl": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQBACdASoUABQAPt1gp04opaMiKA1REBuJZwDM0BEyIzkTXj62+Cx2vza30+F1AAD+9XmyO77sOXVeuYs9bE0v7snGwUUlc1gdZAVH5t4oTF1UNBZM20cDtZOQw2fHUhJ9mLFXd5GvQCVfD7TqosicJf/Xth7z55jGTinngAA=",
+      "colorDna": {
+        "dominant": "#080808",
+        "palette": [
+          "#080808",
+          "#5F5647",
+          "#7F7F7E",
+          "#9B9C9B",
+          "#42392B"
+        ],
+        "luminance": "dark"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-exoverse-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-exoverse-960w.webp"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-exoverse-1024w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/brand/medallion-exoverse-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/brand/medallion-exoverse-960w.avif"
+          },
+          {
+            "width": 1024,
+            "src": "/assets/brand/medallion-exoverse-1024w.avif"
+          }
+        ]
+      }
+    },
     "brand/medallion-veloce": {
       "key": "brand/medallion-veloce",
       "src": "/assets/brand/medallion-veloce.webp",
@@ -292,6 +341,104 @@
           {
             "width": 1344,
             "src": "/assets/brand/portal-hero-1344w.avif"
+          }
+        ]
+      }
+    },
+    "universes/gotham-anarchy/jester-chaos": {
+      "key": "universes/gotham-anarchy/jester-chaos",
+      "src": "/assets/universes/gotham-anarchy/jester-chaos.webp",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": 1.778,
+      "blurDataUrl": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoUAAsAPt1apkyopSOiMAgBEBuJYwCdMoADFJJTkRd2faXMAAD+6VGynErWVuBNJu/nNIp3APs2Rl+7v6CSN4JxjoTUeVsvDqUT7KNbBYRfe3wROPQSCDNrTTIa7GmvvPbwv1TK0ksvweIAAAA=",
+      "colorDna": {
+        "dominant": "#283740",
+        "palette": [
+          "#283740",
+          "#455963",
+          "#5D7787",
+          "#04090B",
+          "#8098A5"
+        ],
+        "luminance": "dark"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/universes/gotham-anarchy/jester-chaos-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/universes/gotham-anarchy/jester-chaos-960w.webp"
+          },
+          {
+            "width": 1344,
+            "src": "/assets/universes/gotham-anarchy/jester-chaos-1344w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/universes/gotham-anarchy/jester-chaos-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/universes/gotham-anarchy/jester-chaos-960w.avif"
+          },
+          {
+            "width": 1344,
+            "src": "/assets/universes/gotham-anarchy/jester-chaos-1344w.avif"
+          }
+        ]
+      }
+    },
+    "universes/gotham-anarchy/knight-order": {
+      "key": "universes/gotham-anarchy/knight-order",
+      "src": "/assets/universes/gotham-anarchy/knight-order.webp",
+      "width": 1344,
+      "height": 756,
+      "aspectRatio": 1.778,
+      "blurDataUrl": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoUAAsAPt1apkyopSOiMAgBEBuJYwCdAB+Cf4rOKAnxwAD+5CpwiLNKuQYELEc/DJnOWNLIPVi99yHlRdHWKMCxfWJt32FyabyAnm6nG7XB5WHFW62CmWCjtRHje31nEExSl5/ozRgczHKAAAA=",
+      "colorDna": {
+        "dominant": "#445863",
+        "palette": [
+          "#445863",
+          "#293942",
+          "#5C7786",
+          "#7D97A5",
+          "#070A0C"
+        ],
+        "luminance": "mid"
+      },
+      "variants": {
+        "webp": [
+          {
+            "width": 480,
+            "src": "/assets/universes/gotham-anarchy/knight-order-480w.webp"
+          },
+          {
+            "width": 960,
+            "src": "/assets/universes/gotham-anarchy/knight-order-960w.webp"
+          },
+          {
+            "width": 1344,
+            "src": "/assets/universes/gotham-anarchy/knight-order-1344w.webp"
+          }
+        ],
+        "avif": [
+          {
+            "width": 480,
+            "src": "/assets/universes/gotham-anarchy/knight-order-480w.avif"
+          },
+          {
+            "width": 960,
+            "src": "/assets/universes/gotham-anarchy/knight-order-960w.avif"
+          },
+          {
+            "width": 1344,
+            "src": "/assets/universes/gotham-anarchy/knight-order-1344w.avif"
           }
         ]
       }

@@ -33,6 +33,8 @@ export function KayenPortal({ assetMap, allAssets }: KayenPortalProps) {
   const crestAsset = assetMap["brand/kayen-crest"] ?? null;
   const heroAsset = assetMap["brand/portal-hero"] ?? null;
   const veloceMedallion = assetMap["brand/medallion-veloce"] ?? null;
+  const gothamOrderAsset = assetMap["universes/gotham-anarchy/knight-order"] ?? null;
+  const gothamChaosAsset = assetMap["universes/gotham-anarchy/jester-chaos"] ?? null;
   const { themeId, setTheme } = useKayenTheme();
   const [activeDimension, setActiveDimension] = useState<DimensionId | "all">("all");
   const [cinemaIndex, setCinemaIndex] = useState<number | null>(null);
@@ -86,6 +88,8 @@ export function KayenPortal({ assetMap, allAssets }: KayenPortalProps) {
         heroAsset={heroAsset}
         crestAsset={crestAsset}
         veloceMedallion={veloceMedallion}
+        gothamOrderAsset={gothamOrderAsset}
+        gothamChaosAsset={gothamChaosAsset}
         onOpenCinema={openCinemaByKey}
       />
       <DimensionGrid

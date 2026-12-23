@@ -41,6 +41,8 @@ export interface UniverseDefinition {
   altTheme?: ThemeId;
   typography: TypographyMode;
   defaultShader: ShaderMode;
+  heroPlateKey?: string;
+  altPlateKey?: string;
   mechanicKind: MechanicKind;
   mechanicConfig: {
     leftLabel?: string;

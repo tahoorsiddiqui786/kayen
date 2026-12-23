@@ -21,6 +21,7 @@ interface UniverseExperienceProps {
   prevUniverse: UniverseDefinition;
   nextUniverse: UniverseDefinition;
   heroAsset: ProcessedAsset | null;
+  altAsset?: ProcessedAsset | null;
   crestAsset: ProcessedAsset | null;
   dimensionMedallion: ProcessedAsset | null;
   allAssets: ProcessedAsset[];
@@ -32,6 +33,7 @@ export function UniverseExperience({
   prevUniverse,
   nextUniverse,
   heroAsset,
+  altAsset = null,
   crestAsset,
   dimensionMedallion,
   allAssets,
@@ -64,13 +66,16 @@ export function UniverseExperience({
 
   const activeTypoClass = TYPOGRAPHY_PRESETS[typography].className;
   const focalEmblem = dimensionMedallion ?? crestAsset;
-  const plateSrc = heroAsset?.src ?? focalEmblem?.src ?? "";
+  const activeHero = isAltPolarity && altAsset ? altAsset : heroAsset;
+  const plateSrc = activeHero?.src ?? focalEmblem?.src ?? "";
+  const primaryPlateSrc = heroAsset?.src ?? focalEmblem?.src ?? "";
+  const altPlateSrc = altAsset?.src;
   const loupeSrc = focalEmblem?.src ?? plateSrc;
 
   return (
     <div
       className="relative min-h-screen pb-24"
-      style={heroAsset ? ({ "--portal-hero-url": `url(${heroAsset.src})` } as React.CSSProperties) : undefined}
+      style={activeHero ? ({ "--portal-hero-url": `url(${activeHero.src})` } as React.CSSProperties) : undefined}
     >
       <OmniverseCanvas />
 
@@ -149,7 +154,8 @@ export function UniverseExperience({
 
       <SignatureMechanicStage
         universe={universe}
-        plateSrc={plateSrc}
+        plateSrc={primaryPlateSrc}
+        altPlateSrc={altPlateSrc}
         loupeSrc={loupeSrc}
         activeShader={activeShader}
         onSelectShader={setActiveShader}

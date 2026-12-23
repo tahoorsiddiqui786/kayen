@@ -89,6 +89,33 @@ const MASTER_META: Record<
     dimensionName: "Hypothetical & Dream Realities",
     aesthetic: "Chrome Wave Surrealism",
   },
+  "brand/medallion-exoverse": {
+    title: "4D Celestial Gold Tesseract Medallion",
+    universeSlug: "exoverse",
+    universeCode: "U-04",
+    universeName: "EXOVERSE 4D",
+    dimensionId: "cosmos-exoverse",
+    dimensionName: "Cosmos & Outside The Universe",
+    aesthetic: "4D Event-Horizon Geometry",
+  },
+  "universes/gotham-anarchy/knight-order": {
+    title: "Gotham Rooftop: Rain & Cobalt Searchlights",
+    universeSlug: "gotham-anarchy",
+    universeCode: "U-01",
+    universeName: "GOTHAM & ANARCHY",
+    dimensionId: "cinema-multiverse",
+    dimensionName: "Cinema, Mythos & Chaos",
+    aesthetic: "Abyssal Noir Blue (IMAX)",
+  },
+  "universes/gotham-anarchy/jester-chaos": {
+    title: "Gotham Fracture: Toxic Emerald & Crimson Chaos",
+    universeSlug: "gotham-anarchy",
+    universeCode: "U-01",
+    universeName: "GOTHAM & ANARCHY",
+    dimensionId: "cinema-multiverse",
+    dimensionName: "Cinema, Mythos & Chaos",
+    aesthetic: "Jester Acid Chaos (Matched Pair)",
+  },
 };
 
 export function buildPrismCatalog(): PrismPlateItem[] {
@@ -132,7 +159,11 @@ export function buildPrismCatalog(): PrismPlateItem[] {
   for (const universe of UNIVERSES_REGISTRY) {
     const dim = MACRO_DIMENSIONS.find((d) => d.id === universe.dimensionId);
     const dimMedallion = dim ? assetMap[dim.medallionKey] : undefined;
-    const visualPool = [dimMedallion, hero, crest].filter((a): a is NonNullable<typeof a> => Boolean(a));
+    const uHero = universe.heroPlateKey ? assetMap[universe.heroPlateKey] : undefined;
+    const uAlt = universe.altPlateKey ? assetMap[universe.altPlateKey] : undefined;
+    const visualPool = [uHero, uAlt, dimMedallion, hero, crest].filter(
+      (a): a is NonNullable<typeof a> => Boolean(a)
+    );
 
     for (const chapter of universe.chapters) {
       const chosen = visualPool[counter % visualPool.length] ?? hero ?? crest;

@@ -13,6 +13,8 @@ export const CINEMA_UNIVERSES: UniverseDefinition[] = [
     altTheme: "jester-anarchy",
     typography: "anarchy-chaos",
     defaultShader: "chaos-fracture",
+    heroPlateKey: "universes/gotham-anarchy/knight-order",
+    altPlateKey: "universes/gotham-anarchy/jester-chaos",
     mechanicKind: "split-curtain",
     mechanicConfig: { leftLabel: "THE KNIGHT // NOIR ORDER", rightLabel: "THE JESTER // ACID CHAOS" },
     signatureMechanic: "Live Order-vs-Chaos Cracked-Glass Reality Fracture Switch",

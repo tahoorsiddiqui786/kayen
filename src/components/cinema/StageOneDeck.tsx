@@ -11,6 +11,8 @@ interface StageOneDeckProps {
   heroAsset: ProcessedAsset | null;
   crestAsset: ProcessedAsset | null;
   veloceMedallion: ProcessedAsset | null;
+  gothamOrderAsset?: ProcessedAsset | null;
+  gothamChaosAsset?: ProcessedAsset | null;
   onOpenCinema?: (assetKey: string) => void;
 }
 
@@ -22,6 +24,8 @@ export function StageOneDeck({
   heroAsset,
   crestAsset,
   veloceMedallion,
+  gothamOrderAsset = null,
+  gothamChaosAsset = null,
   onOpenCinema,
 }: StageOneDeckProps) {
   const [shaderMode, setShaderMode] = useState<ShaderMode>("chaos-fracture");
@@ -224,14 +228,25 @@ export function StageOneDeck({
             </div>
 
             <SplitCurtain
-              leftSrc={heroAsset.src}
+              leftSrc={
+                curtainPreset === "chaos" && gothamOrderAsset
+                  ? gothamOrderAsset.src
+                  : heroAsset.src
+              }
+              rightSrc={
+                curtainPreset === "chaos" && gothamChaosAsset
+                  ? gothamChaosAsset.src
+                  : undefined
+              }
               alt="KAYEN Reality Split Curtain"
               leftLabel={curtainPreset === "chaos" ? "GOTHAM NOIR // ORDER" : "VISIBLE SPECTRUM"}
               rightLabel={curtainPreset === "chaos" ? "JESTER ACID // CHAOS" : "AEROCHROME // INFRARED"}
               leftFilter={
-                curtainPreset === "chaos"
-                  ? "contrast(1.1) saturate(0.85) brightness(0.92)"
-                  : "contrast(1.04) saturate(1.05)"
+                curtainPreset === "chaos" && gothamOrderAsset && gothamChaosAsset
+                  ? "none"
+                  : curtainPreset === "chaos"
+                    ? "contrast(1.1) saturate(0.85) brightness(0.92)"
+                    : "contrast(1.04) saturate(1.05)"
               }
               rightFilter={
                 curtainPreset === "chaos"
